@@ -56,7 +56,7 @@ flowchart LR
 
 #### Fichiers statiques (`STATIC` : CSS, polices, icônes, admin Django)
 - **Stockage** : Embarqués dans le conteneur de `staging_app` (pas sur Cellar).
-- **Build** : Le hook `CC_POST_BUILD_HOOK="uv run python manage.py collectstatic --noinput"` assemble les fichiers dans `plateforme/staticfiles/`.
+- **Build** : Le hook `CC_POST_BUILD_HOOK="bash plateforme/scripts/post_build.sh"` assemble les fichiers dans `plateforme/staticfiles/`.
 - **Service HTTP** : Le middleware **WhiteNoise** (`CompressedStaticFilesStorage`) sert directement les fichiers statiques depuis l'application Django avec compression gzip/brotli.
 
 #### Fichiers médias (`MEDIA` : PDF et extraits caviardés)
@@ -72,10 +72,10 @@ flowchart LR
 | Variable | Valeur en STAGING | Rôle |
 | :--- | :--- | :--- |
 | `DJANGO_ENV` | `STAGING` | Active le mode pré-production (`DEBUG=False`, cookies sécurisés, HSTS) |
-| `APP_FOLDER` | `plateforme` | Indique à Clever Cloud le sous-dossier de l'application dans le monorepo |
+| `CC_APP_FOLDER` | `plateforme` | Indique à Clever Cloud le sous-dossier de l'application dans le monorepo |
 | `CC_PYTHON_UV_RUN_COMMAND` | `uv run gunicorn config.wsgi` | Commande de démarrage du serveur WSGI (écoute sur `PORT`) |
-| `CC_POST_BUILD_HOOK` | `uv run python manage.py collectstatic --noinput` | Rassemble les fichiers statiques pour WhiteNoise |
-| `CC_PRE_RUN_HOOK` | `uv run python manage.py migrate --noinput && uv run python manage.py charger_chabin_extraits && uv run python manage.py initialiser_admin` | Exécute les migrations, charge les extraits Chabin et initialise l'admin |
+| `CC_POST_BUILD_HOOK` | `bash plateforme/scripts/post_build.sh` | Rassemble les fichiers statiques pour WhiteNoise (script versionné) |
+| `CC_PRE_RUN_HOOK` | `bash plateforme/scripts/pre_run.sh` | Migrations + jeu d'essai (LOCAL/STAGING) + admin (script versionné) |
 | `DJANGO_SECRET_KEY` | `<chaîne-aléatoire-longue>` | Clé cryptographique Django |
 | `DJANGO_ALLOWED_HOSTS` | `<domaine-staging>.cleverapps.io` | Domaines autorisés (séparés par des virgules) |
 | `DJANGO_SUPERUSER_USERNAME` | `admin` | Identifiant du compte superutilisateur initial |
@@ -100,15 +100,15 @@ clever service link-addon staging_postgres --alias staging
 clever service link-addon staging_cellar_cahiers_citoyens --alias staging
 
 # 3. Activer Force HTTPS sur le routeur Clever Cloud
-clever config update --alias staging --force-https enabled
+clever config update --alias staging --enable-force-https
 
 # 4. Définir les variables d'environnement
 clever env set DJANGO_ENV "STAGING" --alias staging
 clever env set DJANGO_SECRET_KEY "$(uv run --directory plateforme python -c 'from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())')" --alias staging
 clever env set DJANGO_ALLOWED_HOSTS "<domaine-de-staging_app>.cleverapps.io" --alias staging
-clever env set APP_FOLDER "plateforme" --alias staging
-clever env set CC_POST_BUILD_HOOK "uv run python manage.py collectstatic --noinput" --alias staging
-clever env set CC_PRE_RUN_HOOK "uv run python manage.py migrate --noinput && uv run python manage.py charger_chabin_extraits && uv run python manage.py initialiser_admin" --alias staging
+clever env set CC_APP_FOLDER "plateforme" --alias staging
+clever env set CC_POST_BUILD_HOOK "bash plateforme/scripts/post_build.sh" --alias staging
+clever env set CC_PRE_RUN_HOOK "bash plateforme/scripts/pre_run.sh" --alias staging
 clever env set CC_PYTHON_UV_RUN_COMMAND "uv run gunicorn config.wsgi" --alias staging
 clever env set DJANGO_SUPERUSER_USERNAME "admin" --alias staging
 clever env set DJANGO_SUPERUSER_EMAIL "admin@decider-agir.fr" --alias staging

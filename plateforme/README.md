@@ -41,9 +41,7 @@ Créez votre fichier `.env` local à partir du modèle, puis lancez l'applicatio
 ```sh
 cp .env.example .env
 uv sync # Installe les dépendances Python sur votre machine.
-uv run python manage.py migrate # Met à jour la base de données (avec l'ORM Django).
-uv run python manage.py charger_chabin_extraits # Charge les extraits des contributions Chabin.
-uv run python manage.py charger_thematiques # Charge le jeu d'essai des thématiques (LOCAL/STAGING).
+DJANGO_ENV=LOCAL bash scripts/pre_run.sh # migrate + jeu d'essai (extraits Chabin, thématiques).
 uv run python manage.py createsuperuser # Crée un superutilisateur.
 uv run python manage.py runserver
 ```
@@ -156,7 +154,7 @@ Puis :
 ```sh
 cp .env.example .env
 uv sync
-uv run python manage.py migrate
+DJANGO_ENV=LOCAL bash scripts/pre_run.sh  # migrate + extraits Chabin + thématiques (jeu d'essai)
 uv run python manage.py charger_communes
 uv run python manage.py charger_corpus  # si les sorties d'analyse/ sont là
 uv run python manage.py charger_contributions  # après python -m decoupage.delimitation
@@ -179,8 +177,10 @@ Le plan complet est dans [`docs/deploiement.md`](../docs/deploiement.md).
 `plateforme/deploy_env.sh` provisionne un environnement de bout en bout :
 liaison de l'app et des add-ons, Force HTTPS, variables d'environnement,
 domaine, `clever deploy`, puis seed (communes, extraits Chabin, admin).
-Idempotent et relançable. Pré-requis : `clever login`, et une clé SSH pour le
-seed (`clever ssh`).
+Idempotent et relançable. Les hooks Clever Cloud (`CC_POST_BUILD_HOOK`,
+`CC_PRE_RUN_HOOK`) pointent vers les scripts versionnés
+`plateforme/scripts/post_build.sh` et `pre_run.sh`. Pré-requis : `clever login`,
+et une clé SSH pour le seed (`clever ssh`).
 
 Depuis `plateforme/` :
 
