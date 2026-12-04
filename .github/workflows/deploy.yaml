@@ -38,7 +38,7 @@ jobs:
         run: |
           export PATH="$HOME/.local/bin:$PATH"
           clever link "$CLEVER_APP_ID"
-          clever deploy --same-commit-policy rebuild
+          clever deploy --force --same-commit-policy rebuild
 
       - name: Smoke test (staging)
         if: ${{ github.event_name == 'push' || inputs.environment == 'staging' }}
