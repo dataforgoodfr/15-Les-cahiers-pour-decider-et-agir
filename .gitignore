@@ -191,3 +191,6 @@ plateforme/media/
 
 # autres
 .DS_Store
+
+# Configuration locale Clever Cloud (identifiants d'application) : jamais dans git
+.clever.json
