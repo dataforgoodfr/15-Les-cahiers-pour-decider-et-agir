@@ -175,3 +175,22 @@ ANNOTATEURS="jeton:Prénom,jeton:Prénom" PORT=9000 \
   journaux est propre au processus.
 - Les réponses se récupèrent par FTP sur le FS Bucket, puis se lisent comme
   en local (`classement.paires.accord`, `classement.themes.accord`).
+
+## En équipe
+
+Pour l'équipe, tout l'outil est servi sur Clever Cloud (application
+`annotation-equipe`), derrière l'authentification HTTP du proxy Clever
+(`CC_HTTP_BASIC_AUTH`). Aucune donnée n'est servie sans identifiant.
+
+```bash
+PORT=9000 uv run python -m annotation --equipe --dossier JOURNAUX \
+  --versement VERSEMENT --typage TYPAGE --donnees DONNEES
+```
+
+- `--equipe` écoute sur `0.0.0.0:PORT`, sans ouvrir de navigateur. Il sert
+  tout l'outil : les cahiers, le carnet, les listes et les images.
+- L'application ne fait pas d'authentification elle-même : le proxy Clever
+  refuse les requêtes sans identifiant avant qu'elles n'arrivent.
+- Une seule instance, comme pour `--en-ligne` : le verrou du carnet est
+  propre au processus. Le carnet et les listes sont sur un FS Bucket pour
+  survivre aux redéploiements.

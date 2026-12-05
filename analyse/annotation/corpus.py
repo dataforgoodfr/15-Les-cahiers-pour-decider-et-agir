@@ -7,6 +7,7 @@ dossier du versement (`BnF_GDN_75_PDF.csv` pour `BnF_GDN_75_PDF/`).
 """
 
 import csv
+import threading
 from functools import lru_cache
 from pathlib import Path
 
@@ -14,6 +15,9 @@ import pymupdf
 
 PAS_LARGEUR = 100  # pixels : les images sont rendues par paliers, pour le cache
 LARGEUR_MAX = 3000
+# PyMuPDF n'est pas prévu pour ouvrir plusieurs PDF en parallèle : le navigateur
+# demande plusieurs pages à la fois, on sérialise les accès.
+VERROU_PDF = threading.Lock()
 
 
 class Corpus:
@@ -64,7 +68,7 @@ class Corpus:
             chemin.parent.name,
         )
         types = self._typage(dossier).get(fichier, {})
-        with pymupdf.open(chemin) as doc:
+        with VERROU_PDF, pymupdf.open(chemin) as doc:
             return [
                 {
                     "page": n,
@@ -80,7 +84,7 @@ class Corpus:
         """Lignes de la couche texte (OCR du versement), avec leur cadre en
         points dans le repère de la page affichée. Pour l'affichage local
         seulement : ce texte est celui du cahier."""
-        with pymupdf.open(self.chemin(fichier)) as doc:
+        with VERROU_PDF, pymupdf.open(self.chemin(fichier)) as doc:
             p = doc[page - 1]
             sortie = []
             for bloc in p.get_text("dict")["blocks"]:
@@ -106,7 +110,7 @@ class Corpus:
 
 @lru_cache(maxsize=256)
 def _rendre(chemin: Path, page: int, largeur: int) -> bytes:
-    with pymupdf.open(chemin) as doc:
+    with VERROU_PDF, pymupdf.open(chemin) as doc:
         p = doc[page - 1]  # IndexError : page hors du cahier
         zoom = largeur / p.rect.width
         pixmap = p.get_pixmap(matrix=pymupdf.Matrix(zoom, zoom))

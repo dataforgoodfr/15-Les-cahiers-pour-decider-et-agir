@@ -28,6 +28,11 @@ versement. Chaque annotateur a son lien, `/paires?j=JETON` ; le serveur en
 déduit son prénom, lu dans la variable ANNOTATEURS (`jeton:Prénom,…`), et
 refuse les requêtes sans jeton connu.
 
+En équipe (`--equipe`, sur Clever Cloud), le serveur sert tout l'outil,
+cahiers compris, sur `0.0.0.0:PORT` et sans ouvrir de navigateur. Il ne fait
+aucune authentification lui-même : l'accès est protégé en amont par le proxy
+Clever (`CC_HTTP_BASIC_AUTH`).
+
 Une page qu'`corpus.orientation` détecte tournée d'un quart de tour s'affiche
 tournée de ROTATION_DETECTEE : à l'ouverture du cahier, la rotation entre au
 carnet (l'ordre de lecture des notes en dépend, `panels.selection` la relit), sauf
@@ -465,16 +470,35 @@ def main() -> None:
         help="paires et sous-thèmes seulement, sur toutes les interfaces, port PORT, "
         "annotateurs lus dans ANNOTATEURS",
     )
+    parser.add_argument(
+        "--equipe",
+        action="store_true",
+        help="tout l'outil, cahiers compris, sur 0.0.0.0 et le port PORT ; "
+        "protéger l'accès en amont (CC_HTTP_BASIC_AUTH)",
+    )
     args = parser.parse_args()
 
+    if args.en_ligne and args.equipe:
+        parser.error("--en-ligne et --equipe sont exclusifs")
     if args.en_ligne:
         en_ligne(args)
         return
+    if args.equipe:
+        en_equipe(args)
+        return
 
+    servir_complet(args, "127.0.0.1")
+
+
+def servir_complet(
+    args: argparse.Namespace, hote: str, navigateur: bool = True
+) -> None:
+    """Tout l'outil sur `hote`. En local, ouvre le navigateur ; en équipe,
+    c'est le proxy Clever qui protège l'accès."""
     corpus = Corpus(args.versement, args.typage)
     carnet = Carnet(args.dossier / "notes.jsonl")
     serveur = ThreadingHTTPServer(
-        ("127.0.0.1", args.port),
+        (hote, args.port),
         application(
             corpus,
             carnet,
@@ -487,16 +511,22 @@ def main() -> None:
             args.chabin,
         ),
     )
-    adresse = f"http://127.0.0.1:{args.port}"
+    adresse = f"http://{hote}:{args.port}"
     print(
         f"{len(corpus.noms)} PDF indexés. Annotation sur {adresse} (Ctrl+C pour arrêter)"
     )
-    if not args.sans_navigateur:
+    if navigateur and not args.sans_navigateur:
         webbrowser.open(adresse)
     try:
         serveur.serve_forever()
     except KeyboardInterrupt:
         pass
+
+
+def en_equipe(args: argparse.Namespace) -> None:
+    """Tout l'outil pour l'équipe, derrière l'authentification du proxy Clever."""
+    args.port = int(os.environ.get("PORT", args.port))
+    servir_complet(args, "0.0.0.0", navigateur=False)
 
 
 def en_ligne(args: argparse.Namespace) -> None:
