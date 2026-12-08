@@ -131,6 +131,7 @@ les étapes lisent ces tables, pas les PDF. PostgreSQL fait référence.
 | `Transcription` | page et run de transcription           | texte, qualité entre 0 et 1, chemin des sorties lourdes (ALTO, images) hors base                                        |
 | `Contribution`  | contribution et run de délimitation    | de (page, x, y) à (page, x, y), en points PDF ; publiable ou non ; texte s'il a été lu                                  |
 | `Thematique`    | thème principal ou sous-thème          | taxonomie à 2 niveaux stricts (`parent` nullable), `slug` stable unique, `ordre` relatif au parent, `description` publique |
+| `Idee`          | idée extraite d'une contribution       | lien vers `Contribution` et sous-thème `Thematique`, texte brut, `type_idee` (`solution` / `temoignage`, optionnel au départ), `pret_a_lemploi`, `longueur` calculée |
 
 Le fichier PDF (`CC_01000_190304_01053_MD_15462.pdf`) et le numéro de page,
 à partir de 1, désignent une page partout, dans `analyse/` comme ici.

@@ -397,6 +397,15 @@ class Thematique(models.Model):
     def clean(self):
         super().clean()
         if self.parent_id is None:
+            if self.pk is not None and self.idees.exists():
+                raise ValidationError(
+                    {
+                        "parent": (
+                            "Un sous-thème auquel des idées sont rattachées ne "
+                            "peut pas devenir un thème principal."
+                        )
+                    }
+                )
             return
         if self.pk is not None and self.parent_id == self.pk:
             raise ValidationError(
@@ -420,3 +429,165 @@ class Thematique(models.Model):
                     )
                 }
             )
+
+
+class IdeeQuerySet(models.QuerySet):
+    """Requêtes métier courantes sur les idées découpées."""
+
+    def solutions(self):
+        """Les idées qualifiées comme solutions."""
+        return self.filter(type_idee=Idee.TypeIdee.SOLUTION)
+
+    def temoignages(self):
+        """Les idées qualifiées comme témoignages."""
+        return self.filter(type_idee=Idee.TypeIdee.TEMOIGNAGE)
+
+    def sans_type(self):
+        """Les idées dont le type n'a pas encore été renseigné."""
+        return self.filter(type_idee="")
+
+    def pretes_a_lemploi(self):
+        """Les idées validées éditorialement pour la plateforme et le vote."""
+        return self.filter(pret_a_lemploi=True)
+
+    def du_theme(self, theme: Thematique):
+        """Les idées rattachées à l'un des sous-thèmes du thème principal donné."""
+        return self.filter(sous_theme__parent=theme)
+
+    def avec_relations(self):
+        """Précharge la contribution, son document et la thématique complète."""
+        return self.select_related(
+            "contribution__document",
+            "sous_theme__parent",
+        )
+
+
+class Idee(models.Model):
+    """Une idée (solution, témoignage…) extraite d'une contribution.
+
+    Chaque idée est rattachée à sa contribution parente et à un sous-thème de
+    niveau 2 de la taxonomie `Thematique`. Le `type_idee` peut être laissé vide
+    lors de la création initiale, mais doit être renseigné pour passer l'idée
+    à `pret_a_lemploi=True`.
+    """
+
+    class TypeIdee(models.TextChoices):
+        SOLUTION = "solution", "Solution"
+        TEMOIGNAGE = "temoignage", "Témoignage"
+
+    contribution = models.ForeignKey(
+        Contribution,
+        on_delete=models.PROTECT,
+        related_name="idees",
+        verbose_name="contribution",
+        help_text="Contribution anonymisée dont cette idée est extraite.",
+    )
+    type_idee = models.CharField(
+        max_length=50,
+        choices=TypeIdee,
+        blank=True,
+        default="",
+        verbose_name="type d'idée",
+        help_text=(
+            "Nature de l'extrait (solution, témoignage…). "
+            "Peut être laissé vide lors de la création initiale, mais est "
+            "requis pour marquer l'idée prête à l'emploi."
+        ),
+    )
+    texte = models.TextField(
+        verbose_name="texte",
+        help_text="Texte de l'idée extraite de la contribution.",
+    )
+    sous_theme = models.ForeignKey(
+        Thematique,
+        on_delete=models.PROTECT,
+        limit_choices_to={"parent__isnull": False},
+        related_name="idees",
+        verbose_name="sous-thème",
+        help_text=(
+            "Sous-thème de niveau 2 de la taxonomie que cette idée illustre."
+        ),
+    )
+    pret_a_lemploi = models.BooleanField(
+        default=False,
+        verbose_name="prêt à l'emploi",
+        help_text=(
+            "Indique si l'idée est validée pour être présentée sur la "
+            "plateforme et proposée au vote."
+        ),
+    )
+    cree_le = models.DateTimeField(
+        auto_now_add=True,
+        verbose_name="créée le",
+        help_text="Date et heure de création de l'idée.",
+    )
+    modifie_le = models.DateTimeField(
+        auto_now=True,
+        verbose_name="modifiée le",
+        help_text="Date et heure de dernière modification de l'idée.",
+    )
+
+    objects = IdeeQuerySet.as_manager()
+
+    class Meta:
+        verbose_name = "idée"
+        verbose_name_plural = "idées"
+        ordering = ["contribution", "id"]
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(type_idee__in=["", "solution", "temoignage"]),
+                name="idee_type_valide",
+            ),
+            models.CheckConstraint(
+                condition=Q(pret_a_lemploi=False) | ~Q(type_idee=""),
+                name="idee_prete_exige_type",
+            ),
+            models.CheckConstraint(
+                condition=~Q(texte=""),
+                name="idee_texte_non_vide",
+            ),
+        ]
+
+    def __str__(self):
+        apercu = self.texte.strip().splitlines()[0] if self.texte.strip() else ""
+        if len(apercu) > 60:
+            apercu = f"{apercu[:59]}…"
+        return f"Idée #{self.pk or 'nouvelle'} — {apercu}"
+
+    @property
+    def longueur(self) -> int:
+        """Longueur calculée du texte de l'idée (en caractères utiles)."""
+        return len(self.texte.strip())
+
+    @property
+    def theme(self) -> Thematique:
+        """Thème principal parent du sous-thème de l'idée."""
+        return self.sous_theme.theme_racine
+
+    @property
+    def est_solution(self) -> bool:
+        """Indique si l'idée est qualifiée comme solution."""
+        return self.type_idee == self.TypeIdee.SOLUTION
+
+    @property
+    def est_temoignage(self) -> bool:
+        """Indique si l'idée est qualifiée comme témoignage."""
+        return self.type_idee == self.TypeIdee.TEMOIGNAGE
+
+    def clean(self):
+        super().clean()
+        erreurs = {}
+        if not self.texte or not self.texte.strip():
+            erreurs["texte"] = "Le texte de l'idée ne peut pas être vide."
+        if self.sous_theme_id is not None and not self.sous_theme.est_sous_theme:
+            erreurs["sous_theme"] = (
+                "Une idée doit être rattachée à un sous-thème, "
+                "et non à un thème principal."
+            )
+        if self.pret_a_lemploi and not self.type_idee:
+            erreurs["pret_a_lemploi"] = (
+                "Une idée ne peut pas être marquée prête à l'emploi "
+                "tant que son type d'idée n'est pas renseigné."
+            )
+        if erreurs:
+            raise ValidationError(erreurs)

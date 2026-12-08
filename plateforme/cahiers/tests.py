@@ -12,6 +12,7 @@ from django.core.files.base import ContentFile
 from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.db import IntegrityError, connection, transaction
+from django.db.models import ProtectedError
 from django.test import TestCase, override_settings
 
 from territoires.models import Commune, Departement, Region
@@ -21,6 +22,7 @@ from .management.commands.charger_contributions import LIBELLE
 from .models import (
     Contribution,
     Document,
+    Idee,
     Page,
     Rattachement,
     Run,
@@ -147,8 +149,18 @@ class AdminTests(TestCase):
     def test_pages_de_l_admin(self):
         document = Document.objects.create(fichier="CO_01000_190215_D_02389.pdf")
         run = Run.objects.create(genre="delimitation", libelle="r", auteur="t")
-        Contribution.objects.create(
+        contribution = Contribution.objects.create(
             run=run, document=document, rang=1, page_debut=1, page_fin=1
+        )
+        theme = Thematique.objects.create(nom="Démocratie", slug="democratie", ordre=1)
+        sous_theme = Thematique.objects.create(
+            nom="RIC", slug="ric", parent=theme, ordre=1
+        )
+        idee = Idee.objects.create(
+            contribution=contribution,
+            type_idee=Idee.TypeIdee.SOLUTION,
+            texte="Instaurer un référendum d'initiative citoyenne.",
+            sous_theme=sous_theme,
         )
         self.client.force_login(User.objects.create_superuser("admin"))
         for url in [
@@ -158,6 +170,8 @@ class AdminTests(TestCase):
             "/django-admin/cahiers/run/",
             "/django-admin/cahiers/transcription/",
             "/django-admin/cahiers/contribution/",
+            "/django-admin/cahiers/idee/",
+            f"/django-admin/cahiers/idee/{idee.pk}/change/",
         ]:
             self.assertEqual(self.client.get(url).status_code, 200, url)
 
@@ -664,6 +678,287 @@ class ThematiqueModelTests(TestCase):
             themes = list(Thematique.objects.avec_sous_thematiques())
             enfants_democratie = [st.slug for st in themes[0].sous_thematiques.all()]
         self.assertEqual(enfants_democratie, ["ric", "votes-blancs"])
+
+
+class IdeeTests(TestCase):
+    """Vérifie le modèle `Idee`, ses contraintes SQL/métier et `IdeeQuerySet`."""
+
+    def setUp(self):
+        self.document = Document.objects.create(
+            fichier="CC_17800_190225_17056_MD_00679.pdf", categorie="CC"
+        )
+        self.run = Run.objects.create(
+            genre=Run.Genre.DELIMITATION,
+            libelle="Extraits Chabin",
+            auteur="Marie-Anne Chabin",
+            actif=True,
+        )
+        self.contribution = Contribution.objects.create(
+            run=self.run,
+            document=self.document,
+            rang=1,
+            page_debut=1,
+            page_fin=1,
+            texte="Pour un RIC. Rétablissement de l'ISF.",
+        )
+        self.democratie = Thematique.objects.create(
+            nom="Démocratie", slug="democratie", ordre=1
+        )
+        self.fiscalite = Thematique.objects.create(
+            nom="Fiscalité", slug="fiscalite", ordre=2
+        )
+        self.ric = Thematique.objects.create(
+            nom="RIC", slug="ric", parent=self.democratie, ordre=1
+        )
+        self.isf = Thematique.objects.create(
+            nom="ISF", slug="isf", parent=self.fiscalite, ordre=1
+        )
+
+    def test_creation_valide_valeurs_par_defaut_et_proprietes(self):
+        """Une idée peut être créée sans type initial, avec pret_a_lemploi=False."""
+        idee = Idee(
+            contribution=self.contribution,
+            texte="  Pour un référendum d'initiative citoyenne.  ",
+            sous_theme=self.ric,
+        )
+        idee.full_clean()
+        idee.save()
+
+        self.assertEqual(idee.type_idee, "")
+        self.assertFalse(idee.pret_a_lemploi)
+        self.assertFalse(idee.est_solution)
+        self.assertFalse(idee.est_temoignage)
+        self.assertEqual(
+            idee.longueur, len("Pour un référendum d'initiative citoyenne.")
+        )
+        self.assertEqual(idee.theme, self.democratie)
+        self.assertIsNotNone(idee.cree_le)
+        self.assertIsNotNone(idee.modifie_le)
+        self.assertIn("Pour un référendum", str(idee))
+
+        # Qualification en solution puis témoignage.
+        idee.type_idee = Idee.TypeIdee.SOLUTION
+        idee.pret_a_lemploi = True
+        idee.full_clean()
+        idee.save()
+        self.assertTrue(idee.est_solution)
+        self.assertFalse(idee.est_temoignage)
+
+        temoignage = Idee.objects.create(
+            contribution=self.contribution,
+            type_idee=Idee.TypeIdee.TEMOIGNAGE,
+            texte="Ma pension de retraite ne me permet plus de boucler le mois.",
+            sous_theme=self.isf,
+            pret_a_lemploi=True,
+        )
+        self.assertTrue(temoignage.est_temoignage)
+        self.assertFalse(temoignage.est_solution)
+
+    def test_help_texts_renseignes(self):
+        """Tous les champs métier de `Idee` disposent d'un `help_text`."""
+        champs_metier = [
+            "contribution",
+            "type_idee",
+            "texte",
+            "sous_theme",
+            "pret_a_lemploi",
+            "cree_le",
+            "modifie_le",
+        ]
+        for nom in champs_metier:
+            with self.subTest(champ=nom):
+                champ = Idee._meta.get_field(nom)
+                self.assertTrue(champ.help_text.strip())
+
+    def test_contribution_obligatoire_et_protegee(self):
+        """Une idée exige une contribution et empêche sa suppression."""
+        idee_orpheline = Idee(
+            texte="Une idée sans contribution.",
+            sous_theme=self.ric,
+        )
+        with self.assertRaises(ValidationError) as ctx:
+            idee_orpheline.full_clean()
+        self.assertIn("contribution", ctx.exception.message_dict)
+
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            Idee.objects.create(
+                texte="Une idée sans contribution.",
+                sous_theme=self.ric,
+            )
+
+        Idee.objects.create(
+            contribution=self.contribution,
+            texte="Pour un RIC.",
+            sous_theme=self.ric,
+        )
+        with self.assertRaises(ProtectedError):
+            self.contribution.delete()
+
+    def test_type_idee_valide_uniquement(self):
+        """Les valeurs hors `TypeIdee` sont rejetées en validation et en base."""
+        idee = Idee(
+            contribution=self.contribution,
+            type_idee="invalide",
+            texte="Texte quelconque.",
+            sous_theme=self.ric,
+        )
+        with self.assertRaises(ValidationError) as ctx:
+            idee.full_clean()
+        self.assertIn("type_idee", ctx.exception.message_dict)
+
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            Idee.objects.create(
+                contribution=self.contribution,
+                type_idee="invalide",
+                texte="Texte quelconque.",
+                sous_theme=self.ric,
+            )
+
+    def test_pret_a_lemploi_exige_type_idee_et_est_obligatoire(self):
+        """On ne peut activer `pret_a_lemploi` que si `type_idee` est renseigné."""
+        idee = Idee(
+            contribution=self.contribution,
+            type_idee="",
+            texte="Texte sans type.",
+            sous_theme=self.ric,
+            pret_a_lemploi=True,
+        )
+        with self.assertRaises(ValidationError) as ctx:
+            idee.full_clean()
+        self.assertIn("pret_a_lemploi", ctx.exception.message_dict)
+
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            Idee.objects.create(
+                contribution=self.contribution,
+                type_idee="",
+                texte="Texte sans type.",
+                sous_theme=self.ric,
+                pret_a_lemploi=True,
+            )
+
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            Idee.objects.create(
+                contribution=self.contribution,
+                type_idee=Idee.TypeIdee.SOLUTION,
+                texte="Texte avec booléen nul.",
+                sous_theme=self.ric,
+                pret_a_lemploi=None,
+            )
+
+    def test_texte_obligatoire_et_non_vide(self):
+        """Un texte vide ou composé uniquement d'espaces est rejeté."""
+        for texte in ("", "   \n\t  "):
+            with self.subTest(texte=repr(texte)):
+                idee = Idee(
+                    contribution=self.contribution,
+                    texte=texte,
+                    sous_theme=self.ric,
+                )
+                with self.assertRaises(ValidationError) as ctx:
+                    idee.full_clean()
+                self.assertIn("texte", ctx.exception.message_dict)
+
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            Idee.objects.create(
+                contribution=self.contribution,
+                texte="",
+                sous_theme=self.ric,
+            )
+
+    def test_sous_theme_obligatoire_niveau_2_et_protege(self):
+        """`sous_theme` est obligatoire, de niveau 2 strict et protégé."""
+        idee_sans_theme = Idee(
+            contribution=self.contribution,
+            texte="Idée sans sous-thème.",
+        )
+        with self.assertRaises(ValidationError) as ctx:
+            idee_sans_theme.full_clean()
+        self.assertIn("sous_theme", ctx.exception.message_dict)
+
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            Idee.objects.create(
+                contribution=self.contribution,
+                texte="Idée sans sous-thème.",
+            )
+
+        # Un thème principal (niveau 1) doit être refusé.
+        idee_theme_racine = Idee(
+            contribution=self.contribution,
+            texte="Idée sur un thème principal.",
+            sous_theme=self.democratie,
+        )
+        with self.assertRaises(ValidationError) as ctx:
+            idee_theme_racine.full_clean()
+        self.assertIn("sous_theme", ctx.exception.message_dict)
+
+        # Un sous-thème référencé ne peut être supprimé ni promu en thème racine.
+        Idee.objects.create(
+            contribution=self.contribution,
+            texte="Pour un RIC.",
+            sous_theme=self.ric,
+        )
+        with self.assertRaises(ProtectedError):
+            self.ric.delete()
+
+        self.ric.parent = None
+        with self.assertRaises(ValidationError) as ctx:
+            self.ric.clean()
+        self.assertIn("parent", ctx.exception.message_dict)
+
+    def test_queryset_helpers(self):
+        """Vérifie les méthodes métier et le préchargement de `IdeeQuerySet`."""
+        sol_prete = Idee.objects.create(
+            contribution=self.contribution,
+            type_idee=Idee.TypeIdee.SOLUTION,
+            texte="Instaurer le RIC.",
+            sous_theme=self.ric,
+            pret_a_lemploi=True,
+        )
+        sol_brouillon = Idee.objects.create(
+            contribution=self.contribution,
+            type_idee=Idee.TypeIdee.SOLUTION,
+            texte="Rétablir l'ISF.",
+            sous_theme=self.isf,
+            pret_a_lemploi=False,
+        )
+        temoignage = Idee.objects.create(
+            contribution=self.contribution,
+            type_idee=Idee.TypeIdee.TEMOIGNAGE,
+            texte="Je peine à payer mes factures.",
+            sous_theme=self.isf,
+            pret_a_lemploi=True,
+        )
+        sans_type = Idee.objects.create(
+            contribution=self.contribution,
+            texte="Extrait pas encore qualifié.",
+            sous_theme=self.ric,
+        )
+
+        self.assertEqual(
+            list(Idee.objects.solutions()), [sol_prete, sol_brouillon]
+        )
+        self.assertEqual(list(Idee.objects.temoignages()), [temoignage])
+        self.assertEqual(list(Idee.objects.sans_type()), [sans_type])
+        self.assertEqual(
+            list(Idee.objects.pretes_a_lemploi()), [sol_prete, temoignage]
+        )
+        self.assertEqual(
+            list(Idee.objects.solutions().pretes_a_lemploi()), [sol_prete]
+        )
+        self.assertEqual(
+            list(Idee.objects.du_theme(self.democratie)), [sol_prete, sans_type]
+        )
+        self.assertEqual(
+            list(Idee.objects.du_theme(self.fiscalite)),
+            [sol_brouillon, temoignage],
+        )
+
+        with self.assertNumQueries(1):
+            lignes = [
+                (i.contribution.document.fichier, i.sous_theme.parent.slug)
+                for i in Idee.objects.avec_relations()
+            ]
+        self.assertEqual(len(lignes), 4)
 
 
 class ChargerThematiquesTests(TestCase):

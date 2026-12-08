@@ -6,6 +6,7 @@ from django.utils.html import format_html
 from .models import (
     Contribution,
     Document,
+    Idee,
     Page,
     Rattachement,
     Run,
@@ -149,3 +150,39 @@ class ThematiqueAdmin(admin.ModelAdmin):
     @admin.display(boolean=True, description="description")
     def a_description(self, obj: Thematique) -> bool:
         return bool(obj.description.strip())
+
+
+@admin.register(Idee)
+class IdeeAdmin(admin.ModelAdmin):
+    list_display = [
+        "id",
+        "extrait_texte",
+        "contribution",
+        "sous_theme",
+        "type_idee",
+        "pret_a_lemploi",
+        "longueur",
+    ]
+    list_filter = ["type_idee", "pret_a_lemploi", "sous_theme__parent", "sous_theme"]
+    list_select_related = ["contribution__document", "sous_theme__parent"]
+    search_fields = ["texte", "contribution__document__fichier", "sous_theme__nom"]
+    raw_id_fields = ["contribution"]
+    readonly_fields = ["longueur", "cree_le", "modifie_le"]
+
+    def formfield_for_foreignkey(self, db_field, request, **kwargs):
+        """Affiche les sous-thèmes dans l'ordre de la taxonomie."""
+        if db_field.name == "sous_theme":
+            kwargs["queryset"] = Thematique.objects.sous_thematiques()
+        return super().formfield_for_foreignkey(db_field, request, **kwargs)
+
+    @admin.display(description="extrait")
+    def extrait_texte(self, obj: Idee) -> str:
+        """Aperçu court du texte de l'idée pour la liste d'administration."""
+        apercu = obj.texte.strip().splitlines()[0] if obj.texte.strip() else ""
+        if len(apercu) > 80:
+            return f"{apercu[:79]}…"
+        return apercu
+
+    @admin.display(description="longueur (car.)")
+    def longueur(self, obj: Idee) -> int:
+        return obj.longueur
