@@ -29,6 +29,7 @@ case "$DJANGO_ENV" in
   LOCAL|STAGING)
     uv run python manage.py charger_chabin_extraits
     uv run python manage.py charger_thematiques   # jeu d'essai mock (LOCAL/STAGING)
+    uv run python manage.py charger_idees         # jeu d'essai mock (LOCAL/STAGING)
     ;;
   PROD)
     # Aucun jeu d'essai/mock en PROD. charger_thematiques --fichier <validé>

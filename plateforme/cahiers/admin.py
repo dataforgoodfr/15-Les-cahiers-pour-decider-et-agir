@@ -156,6 +156,7 @@ class ThematiqueAdmin(admin.ModelAdmin):
 class IdeeAdmin(admin.ModelAdmin):
     list_display = [
         "id",
+        "clef",
         "extrait_texte",
         "contribution",
         "sous_theme",

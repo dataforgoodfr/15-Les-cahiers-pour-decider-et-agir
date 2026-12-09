@@ -482,6 +482,16 @@ class Idee(models.Model):
         verbose_name="contribution",
         help_text="Contribution anonymisée dont cette idée est extraite.",
     )
+    clef = models.PositiveIntegerField(
+        null=True,
+        blank=True,
+        default=None,
+        verbose_name="clef",
+        help_text=(
+            "Numéro optionnel (>= 1) unique au sein d'une même contribution, "
+            "utilisé pour les chargements idempotents."
+        ),
+    )
     type_idee = models.CharField(
         max_length=50,
         choices=TypeIdee,
@@ -532,8 +542,17 @@ class Idee(models.Model):
     class Meta:
         verbose_name = "idée"
         verbose_name_plural = "idées"
-        ordering = ["contribution", "id"]
+        ordering = ["contribution", "clef", "id"]
         constraints = [
+            models.UniqueConstraint(
+                fields=["contribution", "clef"],
+                condition=Q(clef__isnull=False),
+                name="idee_clef_unique_par_contribution",
+            ),
+            models.CheckConstraint(
+                condition=Q(clef__isnull=True) | Q(clef__gte=1),
+                name="idee_clef_positive",
+            ),
             models.CheckConstraint(
                 condition=Q(type_idee__in=["", "solution", "temoignage"]),
                 name="idee_type_valide",
@@ -577,6 +596,8 @@ class Idee(models.Model):
     def clean(self):
         super().clean()
         erreurs = {}
+        if self.clef is not None and self.clef < 1:
+            erreurs["clef"] = "La clef doit être un entier supérieur ou égal à 1."
         if not self.texte or not self.texte.strip():
             erreurs["texte"] = "Le texte de l'idée ne peut pas être vide."
         if self.sous_theme_id is not None and not self.sous_theme.est_sous_theme:

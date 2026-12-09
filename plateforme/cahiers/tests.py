@@ -758,6 +758,7 @@ class IdeeTests(TestCase):
         """Tous les champs métier de `Idee` disposent d'un `help_text`."""
         champs_metier = [
             "contribution",
+            "clef",
             "type_idee",
             "texte",
             "sous_theme",
@@ -959,6 +960,272 @@ class IdeeTests(TestCase):
                 for i in Idee.objects.avec_relations()
             ]
         self.assertEqual(len(lignes), 4)
+
+    def test_clef_optionnelle_positive_et_unique_par_contribution(self):
+        """`clef` est optionnelle, >= 1, et unique au sein d'une contribution."""
+        # Plusieurs idées manuelles sans clef (None) coexistent sur la même contribution.
+        Idee.objects.create(
+            contribution=self.contribution,
+            texte="Première idée manuelle.",
+            sous_theme=self.ric,
+        )
+        Idee.objects.create(
+            contribution=self.contribution,
+            texte="Deuxième idée manuelle.",
+            sous_theme=self.isf,
+        )
+
+        # Une même clef (1) peut exister sur deux contributions différentes.
+        autre_contribution = Contribution.objects.create(
+            run=self.run,
+            document=self.document,
+            rang=2,
+            page_debut=1,
+            page_fin=1,
+            texte="Autre contribution.",
+        )
+        Idee.objects.create(
+            contribution=self.contribution,
+            clef=1,
+            texte="Idée 1 de la contribution 1.",
+            sous_theme=self.ric,
+        )
+        Idee.objects.create(
+            contribution=autre_contribution,
+            clef=1,
+            texte="Idée 1 de la contribution 2.",
+            sous_theme=self.isf,
+        )
+
+        # Doublon (contribution, clef) interdit en validation et en base.
+        doublon = Idee(
+            contribution=self.contribution,
+            clef=1,
+            texte="Doublon de clef 1.",
+            sous_theme=self.ric,
+        )
+        with self.assertRaises(ValidationError):
+            doublon.full_clean()
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            Idee.objects.create(
+                contribution=self.contribution,
+                clef=1,
+                texte="Doublon de clef 1.",
+                sous_theme=self.ric,
+            )
+
+        # Valeur 0 interdite en validation et en base.
+        clef_zero = Idee(
+            contribution=self.contribution,
+            clef=0,
+            texte="Clef nulle.",
+            sous_theme=self.ric,
+        )
+        with self.assertRaises(ValidationError) as ctx:
+            clef_zero.full_clean()
+        self.assertIn("clef", ctx.exception.message_dict)
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            Idee.objects.create(
+                contribution=self.contribution,
+                clef=0,
+                texte="Clef nulle.",
+                sous_theme=self.ric,
+            )
+
+
+class ChargerIdeesTests(TestCase):
+    """Vérifie le jeu maquette d'idées, son chargeur et les garde-fous de `charger_idees`."""
+
+    def _ecrire_json(self, dossier: str, contenu: dict | str, nom: str = "idees.json") -> Path:
+        fichier = Path(dossier) / nom
+        texte = contenu if isinstance(contenu, str) else json.dumps(contenu)
+        fichier.write_text(texte, encoding="utf-8")
+        return fichier
+
+    def test_chargement_mock_complet_fidelite_et_idempotence(self):
+        call_command("charger_chabin_extraits", stdout=StringIO())
+        call_command("charger_thematiques", stdout=StringIO())
+
+        for env in ("LOCAL", "STAGING"):
+            with self.subTest(env=env), override_settings(ENV=env):
+                Idee.objects.all().delete()
+                sortie = StringIO()
+                call_command("charger_idees", stdout=sortie)
+
+                total = Idee.objects.count()
+                self.assertGreaterEqual(total, 90)
+                self.assertLessEqual(total, 100)
+                self.assertIn(f"{total} créées, 0 mises à jour", sortie.getvalue())
+
+                # Couverture des 6 thèmes et diversité des statuts/types.
+                themes_couverts = set(
+                    Idee.objects.values_list("sous_theme__parent__slug", flat=True)
+                )
+                self.assertEqual(len(themes_couverts), 6)
+                self.assertTrue(Idee.objects.solutions().exists())
+                self.assertTrue(Idee.objects.temoignages().exists())
+                self.assertTrue(Idee.objects.sans_type().exists())
+                self.assertTrue(Idee.objects.pretes_a_lemploi().exists())
+                self.assertTrue(Idee.objects.filter(pret_a_lemploi=False).exists())
+
+                # Chaque idée est un extrait réel de sa contribution parente.
+                for idee in Idee.objects.select_related("contribution"):
+                    self.assertIn(
+                        chargement.normaliser_texte_extrait(idee.texte),
+                        chargement.normaliser_texte_extrait(idee.contribution.texte),
+                        f"Extrait absent de la contribution {idee.contribution} : {idee.texte!r}",
+                    )
+
+                # Relance strictement idempotente.
+                sortie_2 = StringIO()
+                call_command("charger_idees", stdout=sortie_2)
+                self.assertEqual(Idee.objects.count(), total)
+                self.assertIn(
+                    f"0 créées, 0 mises à jour, {total} existantes préservées",
+                    sortie_2.getvalue(),
+                )
+
+    @override_settings(ENV="STAGING")
+    def test_preservation_et_ecrasement_existantes(self):
+        call_command("charger_chabin_extraits", stdout=StringIO())
+        call_command("charger_thematiques", stdout=StringIO())
+        call_command("charger_idees", stdout=StringIO())
+        total_initial = Idee.objects.count()
+
+        # Un éditeur modifie une idée importée (y compris son texte) et crée une idée manuelle.
+        idee_importee = Idee.objects.filter(clef__isnull=False).first()
+        texte_original = idee_importee.texte
+        idee_importee.texte = "Texte retouché par un éditeur dans Wagtail."
+        idee_importee.pret_a_lemploi = False
+        idee_importee.save()
+
+        idee_manuelle = Idee.objects.create(
+            contribution=idee_importee.contribution,
+            texte="Idée créée manuellement dans l'UI.",
+            sous_theme=idee_importee.sous_theme,
+        )
+
+        # Rechargement par défaut : préserve la retouche éditoriale sans doublon ni perte.
+        sortie = StringIO()
+        call_command("charger_idees", stdout=sortie)
+        self.assertEqual(Idee.objects.count(), total_initial + 1)
+        idee_importee.refresh_from_db()
+        self.assertEqual(
+            idee_importee.texte, "Texte retouché par un éditeur dans Wagtail."
+        )
+        self.assertFalse(idee_importee.pret_a_lemploi)
+        self.assertTrue(Idee.objects.filter(pk=idee_manuelle.pk).exists())
+
+        # Rechargement avec --ecraser-existantes : réinitialise l'idée importée, garde la manuelle.
+        sortie_ecraser = StringIO()
+        call_command("charger_idees", "--ecraser-existantes", stdout=sortie_ecraser)
+        self.assertEqual(Idee.objects.count(), total_initial + 1)
+        idee_importee.refresh_from_db()
+        self.assertEqual(idee_importee.texte, texte_original)
+        self.assertTrue(Idee.objects.filter(pk=idee_manuelle.pk).exists())
+        self.assertIn(f"0 créées, {total_initial} mises à jour", sortie_ecraser.getvalue())
+
+    @override_settings(ENV="PROD")
+    def test_garde_fou_prod_exige_fichier_explicite(self):
+        with self.assertRaises(CommandError):
+            call_command("charger_idees", stdout=StringIO())
+
+        # Avec --fichier explicite, le chargement est autorisé en PROD.
+        document = Document.objects.create(
+            fichier="CC_01000_190304_01053_MD_15462.pdf", categorie="CC"
+        )
+        run = Run.objects.create(
+            genre=Run.Genre.DELIMITATION, libelle="Run prod", auteur="équipe"
+        )
+        Contribution.objects.create(
+            run=run, document=document, rang=1, page_debut=1, page_fin=1, texte="Un texte."
+        )
+        theme = Thematique.objects.create(nom="Démocratie", slug="democratie", ordre=1)
+        Thematique.objects.create(nom="RIC", slug="ric", parent=theme, ordre=1)
+
+        payload = {
+            "run_libelle": "Run prod",
+            "idees": [
+                {
+                    "document": document.fichier,
+                    "rang": 1,
+                    "clef": 1,
+                    "texte": "Un texte.",
+                    "sous_theme": "ric",
+                    "type_idee": "solution",
+                    "pret_a_lemploi": True,
+                }
+            ],
+        }
+        with tempfile.TemporaryDirectory() as dossier:
+            fichier = self._ecrire_json(dossier, payload)
+            call_command("charger_idees", "--fichier", fichier, stdout=StringIO())
+        self.assertEqual(Idee.objects.count(), 1)
+
+    def test_erreurs_validation_json_et_atomicite(self):
+        document = Document.objects.create(
+            fichier="CC_01000_190304_01053_MD_15462.pdf", categorie="CC"
+        )
+        run = Run.objects.create(
+            genre=Run.Genre.DELIMITATION, libelle="Run test", auteur="test"
+        )
+        Contribution.objects.create(
+            run=run, document=document, rang=1, page_debut=1, page_fin=1, texte="Texte."
+        )
+        theme = Thematique.objects.create(nom="Démocratie", slug="democratie", ordre=1)
+        Thematique.objects.create(nom="RIC", slug="ric", parent=theme, ordre=1)
+
+        entree_valide = {
+            "document": document.fichier,
+            "rang": 1,
+            "clef": 1,
+            "texte": "Texte.",
+            "sous_theme": "ric",
+            "type_idee": "solution",
+            "pret_a_lemploi": True,
+        }
+
+        cas_invalides = [
+            "{json invalide",
+            json.dumps(["pas", "un", "objet"]),
+            {"run_libelle": "", "idees": [entree_valide]},
+            {"run_libelle": "Run test", "idees": []},
+            {"run_libelle": "Run inconnu", "idees": [entree_valide]},
+            {"run_libelle": "Run test", "idees": [{**entree_valide, "clef": 0}]},
+            {"run_libelle": "Run test", "idees": [{**entree_valide, "clef": True}]},
+            {"run_libelle": "Run test", "idees": [{**entree_valide, "rang": 0}]},
+            {"run_libelle": "Run test", "idees": [{**entree_valide, "texte": "   "}]},
+            {"run_libelle": "Run test", "idees": [{**entree_valide, "type_idee": "autre"}]},
+            {
+                "run_libelle": "Run test",
+                "idees": [{**entree_valide, "type_idee": "", "pret_a_lemploi": True}],
+            },
+            # Doublon (document, rang, clef)
+            {"run_libelle": "Run test", "idees": [entree_valide, entree_valide]},
+            # Contribution introuvable (atomicité : même après une entrée valide)
+            {
+                "run_libelle": "Run test",
+                "idees": [entree_valide, {**entree_valide, "clef": 2, "rang": 99}],
+            },
+            # Sous-thème inconnu
+            {"run_libelle": "Run test", "idees": [{**entree_valide, "sous_theme": "inconnu"}]},
+            # Thème principal (niveau 1) fourni au lieu d'un sous-thème
+            {
+                "run_libelle": "Run test",
+                "idees": [{**entree_valide, "sous_theme": "democratie"}],
+            },
+        ]
+
+        with tempfile.TemporaryDirectory() as dossier:
+            with self.assertRaises(chargement.ErreurChargement):
+                chargement.charger_idees(Path(dossier) / "absent.json")
+
+            for idx, contenu in enumerate(cas_invalides):
+                with self.subTest(cas=idx):
+                    fichier = self._ecrire_json(dossier, contenu, f"invalide_{idx}.json")
+                    with self.assertRaises(chargement.ErreurChargement):
+                        chargement.charger_idees(fichier)
+                    self.assertEqual(Idee.objects.count(), 0)
 
 
 class ChargerThematiquesTests(TestCase):
