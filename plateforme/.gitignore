@@ -1,4 +1,4 @@
 staticfiles/
 media/
 sources/
-static/
+/static/
