@@ -1,0 +1,265 @@
+{% extends "wagtailadmin/generic/base.html" %}
+{% load static wagtailadmin_tags %}
+
+{% block extra_css %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'cms/css/decoupage_idees.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+    {{ block.super }}
+    {{ idees_pour_js|json_script:"decoupage-idees-donnees" }}
+    <script src="{% static 'cms/js/decoupage_idees.js' %}" defer></script>
+{% endblock %}
+
+{% block main_content %}
+    <div class="decoupage-barre-haut">
+        <div class="decoupage-barre-haut__infos">
+            <a href="{% url 'cms_contributions_liste' %}" class="button button-secondary button-small">
+                ← Toutes les contributions
+            </a>
+            <span class="decoupage-meta">
+                {% if contribution.document.commune %}
+                    <strong>{{ contribution.document.commune.nom }}</strong> ·
+                {% endif %}
+                {{ contribution.document.fichier }} · contribution n°&nbsp;{{ contribution.rang }}
+                ({{ contribution.run.libelle }})
+            </span>
+        </div>
+        <div class="decoupage-barre-haut__nav">
+            {% if contribution_precedente_id %}
+                <a href="{% url 'cms_contribution_decouper' contribution_precedente_id %}" class="button button-secondary button-small">
+                    ← Contribution préc.
+                </a>
+            {% endif %}
+            {% if contribution_suivante_id %}
+                <a href="{% url 'cms_contribution_decouper' contribution_suivante_id %}" class="button button-secondary button-small">
+                    Contribution suiv. →
+                </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="decoupage-grille">
+        {# Colonne gauche : texte complet de la contribution et sélection d'extrait #}
+        <section class="decoupage-panneau decoupage-panneau--source" aria-labelledby="titre-contribution">
+            <div class="decoupage-panneau__entete">
+                <h2 id="titre-contribution">Texte de la contribution</h2>
+                <span class="decoupage-meta">
+                    Surlignez un extrait avec la souris pour alimenter le formulaire.
+                </span>
+            </div>
+
+            <div class="decoupage-selection-barre" id="decoupage-selection-barre" aria-live="polite">
+                <span id="decoupage-selection-info" class="decoupage-meta">
+                    Aucune sélection en cours.
+                </span>
+                <button
+                    type="button"
+                    id="decoupage-utiliser-selection"
+                    class="button button-small"
+                    disabled
+                >
+                    {% if idee_active %}
+                        Remplacer le texte par la sélection
+                    {% else %}
+                        Créer une idée depuis la sélection
+                    {% endif %}
+                </button>
+            </div>
+
+            <div
+                id="texte-contribution"
+                class="decoupage-texte-source"
+                data-mode="{% if idee_active %}edition{% else %}creation{% endif %}"
+            >{{ contribution.texte }}</div>
+
+            {% if idees %}
+                <p class="decoupage-legende decoupage-meta">
+                    <mark class="decoupage-extrait">Extrait déjà découpé</mark>
+                    <mark class="decoupage-extrait decoupage-extrait--actif">Idée sélectionnée</mark>
+                    — cliquez sur un passage surligné pour ouvrir l'idée correspondante.
+                </p>
+            {% endif %}
+        </section>
+
+        {# Colonne droite : navigation des idées + formulaire création/édition #}
+        <aside class="decoupage-panneau decoupage-panneau--edition" aria-labelledby="titre-idees">
+            <div class="decoupage-panneau__entete">
+                <h2 id="titre-idees">
+                    Idées de cette contribution ({{ idees|length }})
+                </h2>
+                {% if peut_ajouter %}
+                    <a
+                        href="{% url 'cms_contribution_decouper' contribution.pk %}"
+                        class="button button-small {% if not idee_active %}button-secondary{% endif %}"
+                    >
+                        + Nouvelle idée
+                    </a>
+                {% endif %}
+            </div>
+
+            {% if idees %}
+                <nav class="decoupage-liste-idees" aria-label="Idées de la contribution">
+                    <ul>
+                        {% for idee in idees %}
+                            <li>
+                                <a
+                                    href="{% url 'cms_contribution_decouper' contribution.pk %}?idee={{ idee.pk }}"
+                                    class="decoupage-item-idee {% if idee_active and idee.pk == idee_active.pk %}decoupage-item-idee--actif{% endif %}"
+                                >
+                                    <div class="decoupage-item-idee__entete">
+                                        <span class="decoupage-item-idee__num">#{{ forloop.counter }}</span>
+                                        <span class="decoupage-badge {% if idee.type_idee == 'solution' %}decoupage-badge--solution{% elif idee.type_idee == 'temoignage' %}decoupage-badge--temoignage{% else %}decoupage-badge--neutre{% endif %}">
+                                            {{ idee.get_type_idee_display|default:"Non qualifiée" }}
+                                        </span>
+                                        {% if idee.pret_a_lemploi %}
+                                            <span class="decoupage-badge decoupage-badge--ok">Prête</span>
+                                        {% else %}
+                                            <span class="decoupage-badge decoupage-badge--brouillon">Brouillon</span>
+                                        {% endif %}
+                                        <span class="decoupage-meta">{{ idee.longueur }} car.</span>
+                                    </div>
+                                    <div class="decoupage-item-idee__theme">{{ idee.sous_theme }}</div>
+                                    <div class="decoupage-item-idee__extrait">{{ idee.texte|truncatechars:100 }}</div>
+                                </a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </nav>
+
+                {% if idee_active %}
+                    <div class="decoupage-nav-idees">
+                        {% if idee_precedente %}
+                            <a href="{% url 'cms_contribution_decouper' contribution.pk %}?idee={{ idee_precedente.pk }}" class="button button-secondary button-small">
+                                ← Idée précédente
+                            </a>
+                        {% else %}
+                            <span></span>
+                        {% endif %}
+                        <span class="decoupage-meta">
+                            Idée {{ index_idee_active }} / {{ idees|length }}
+                        </span>
+                        {% if idee_suivante %}
+                            <a href="{% url 'cms_contribution_decouper' contribution.pk %}?idee={{ idee_suivante.pk }}" class="button button-secondary button-small">
+                                Idée suivante →
+                            </a>
+                        {% else %}
+                            <span></span>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            {% else %}
+                <p class="decoupage-vide">
+                    Aucune idée n'a encore été extraite de cette contribution.
+                </p>
+            {% endif %}
+
+            <div class="decoupage-formulaire-bloc">
+                <h3>
+                    {% if idee_active %}
+                        Modifier l'idée #{{ index_idee_active }}
+                    {% else %}
+                        Nouvelle idée
+                    {% endif %}
+                </h3>
+
+                <form method="post" class="decoupage-form" id="decoupage-form-idee" novalidate>
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="error-message" role="alert">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    <div class="decoupage-champ {% if form.texte.errors %}decoupage-champ--erreur{% endif %}">
+                        <div class="decoupage-champ__label-ligne">
+                            <label for="{{ form.texte.id_for_label }}">{{ form.texte.label }}</label>
+                            <span id="decoupage-compteur-longueur" class="decoupage-meta">0 caractère</span>
+                        </div>
+                        {{ form.texte }}
+                        {% if form.texte.help_text %}
+                            <p class="help">{{ form.texte.help_text }}</p>
+                        {% endif %}
+                        {% for err in form.texte.errors %}
+                            <p class="error-message">{{ err }}</p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="decoupage-champ {% if form.sous_theme.errors %}decoupage-champ--erreur{% endif %}">
+                        <label for="{{ form.sous_theme.id_for_label }}">{{ form.sous_theme.label }}</label>
+                        {{ form.sous_theme }}
+                        {% if form.sous_theme.help_text %}
+                            <p class="help">{{ form.sous_theme.help_text }}</p>
+                        {% endif %}
+                        {% for err in form.sous_theme.errors %}
+                            <p class="error-message">{{ err }}</p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="decoupage-champ {% if form.type_idee.errors %}decoupage-champ--erreur{% endif %}">
+                        <label for="{{ form.type_idee.id_for_label }}">{{ form.type_idee.label }}</label>
+                        {{ form.type_idee }}
+                        {% if form.type_idee.help_text %}
+                            <p class="help">{{ form.type_idee.help_text }}</p>
+                        {% endif %}
+                        {% for err in form.type_idee.errors %}
+                            <p class="error-message">{{ err }}</p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="decoupage-champ decoupage-champ--checkbox {% if form.pret_a_lemploi.errors %}decoupage-champ--erreur{% endif %}">
+                        <label for="{{ form.pret_a_lemploi.id_for_label }}" class="decoupage-checkbox-label">
+                            {{ form.pret_a_lemploi }}
+                            <span>{{ form.pret_a_lemploi.label }}</span>
+                        </label>
+                        <p id="decoupage-avertissement-type" class="help decoupage-avertissement" hidden>
+                            Renseignez d'abord le type d'idée pour pouvoir la marquer prête à l'emploi.
+                        </p>
+                        {% if form.pret_a_lemploi.help_text %}
+                            <p class="help">{{ form.pret_a_lemploi.help_text }}</p>
+                        {% endif %}
+                        {% for err in form.pret_a_lemploi.errors %}
+                            <p class="error-message">{{ err }}</p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="decoupage-form__actions">
+                        {% if idee_active and peut_modifier %}
+                            <button type="submit" name="action" value="enregistrer" class="button">
+                                Enregistrer les modifications
+                            </button>
+                            {% if peut_ajouter %}
+                                <button type="submit" name="action" value="enregistrer_et_nouvelle" class="button button-secondary">
+                                    Enregistrer et nouvelle idée
+                                </button>
+                            {% endif %}
+                        {% elif not idee_active and peut_ajouter %}
+                            <button type="submit" name="action" value="enregistrer_et_nouvelle" class="button">
+                                Enregistrer et nouvelle idée
+                            </button>
+                            <button type="submit" name="action" value="enregistrer" class="button button-secondary">
+                                Enregistrer
+                            </button>
+                        {% endif %}
+                    </div>
+                </form>
+
+                {% if idee_active and peut_supprimer %}
+                    <form
+                        method="post"
+                        action="{% url 'cms_contribution_supprimer_idee' contribution.pk idee_active.pk %}"
+                        class="decoupage-form-suppression"
+                        data-confirmation="Supprimer définitivement cette idée ?"
+                    >
+                        {% csrf_token %}
+                        <button type="submit" class="button no button-small">
+                            Supprimer cette idée
+                        </button>
+                    </form>
+                {% endif %}
+            </div>
+        </aside>
+    </div>
+{% endblock %}

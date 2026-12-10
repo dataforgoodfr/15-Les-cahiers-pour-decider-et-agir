@@ -1,0 +1,869 @@
+{
+  "run_libelle": "Extraits choisis des transcriptions de Marie-Anne Chabin",
+  "idees": [
+    {
+      "document": "CC_17800_190225_17056_MD_00679.pdf",
+      "rang": 1,
+      "clef": 1,
+      "texte": "Pour un référendum d'initiative citoyenne à questions multiples.",
+      "sous_theme": "ric",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17800_190225_17056_MD_00679.pdf",
+      "rang": 1,
+      "clef": 2,
+      "texte": "Prendre en compte le vote blanc, introduire la proportionnelle 25 %.",
+      "sous_theme": "votes-blancs-nuls",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17800_190225_17056_MD_00679.pdf",
+      "rang": 1,
+      "clef": 3,
+      "texte": "Suppression du CICE qui enrichit les entreprises mais qui ne crée aucun emploi (40 milliards).",
+      "sous_theme": "effort-fiscal-entreprises",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17800_190225_17056_MD_00679.pdf",
+      "rang": 4,
+      "clef": 1,
+      "texte": "Trop d'écarts dans les salaires ; chacun doit pouvoir vivre décemment de son travail. Qu’est ce qui justifie des salaires aussi importants pour les hauts fonctionnaires alors que d'autres ne peuvent plus vivre ? Ces différences sociales et salariales justifient la colère.",
+      "sous_theme": "ecart-remuneration-capital-travail",
+      "type_idee": "temoignage",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17800_190225_17056_MD_00679.pdf",
+      "rang": 4,
+      "clef": 2,
+      "texte": "L'indexation sur les retraites... La décision de figer les retraites se rajoute à la CSG... Pour ma part, je le ressens comme une injustice. C'est trop.",
+      "sous_theme": "salaires-retraites",
+      "type_idee": "temoignage",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17800_190225_17056_MD_00679.pdf",
+      "rang": 4,
+      "clef": 3,
+      "texte": "Intensifier l'aide à la transition écologique (isolation, énergie renouvelable...).",
+      "sous_theme": "transition-energetique",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17800_190225_17056_MD_00679.pdf",
+      "rang": 4,
+      "clef": 4,
+      "texte": "ISF à repenser, ou à rétablir pour ceux qui n'investissent par dans les entreprises françaises. Une contrepartie doit être demandée en fonction du non-investissement.",
+      "sous_theme": "isf",
+      "type_idee": "solution",
+      "pret_a_lemploi": false
+    },
+    {
+      "document": "CC_17800_190225_17056_MD_00679.pdf",
+      "rang": 6,
+      "clef": 1,
+      "texte": "Retour sur la loi NOTRe et restitution des compétences aux communes sur les sujets d'intérêt général (économie, commerces, urbanisme) ; retour aux anciennes régions pour améliorer le dialogue altéré pour des raisons de manque de proximité. « On ne gère bien que de près !!! ».",
+      "sous_theme": "delegations-collectivites",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17800_190225_17056_MD_00679.pdf",
+      "rang": 6,
+      "clef": 2,
+      "texte": "Amélioration de la mobilité dans les zones rurales ou périurbaines (transports publics, covoiturage, remise en état des lignes de transports ferroviaires et routiers).",
+      "sous_theme": "mobilite",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17800_190225_17056_MD_00679.pdf",
+      "rang": 6,
+      "clef": 3,
+      "texte": "Inventer une écologie constructive et non punitive. Faire payer les pollueurs et non les citoyens dont l'immense majorité souhaite le sauvetage de la planète.",
+      "sous_theme": "transition-ecologique",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17220_190225_17059_MD_00676.pdf",
+      "rang": 3,
+      "clef": 1,
+      "texte": "Rétablissement de la demi-part aux veuves ayant élevé trois enfants au moins, considérées aujourd'hui comme célibataires. Quelle honte !!!",
+      "sous_theme": "effort-fiscal-particuliers",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17220_190225_17059_MD_00676.pdf",
+      "rang": 3,
+      "clef": 2,
+      "texte": "Vivant dans une commune rurale d'environ 1 300 habitants qui souffre terriblement de la baisse de dotations de l'État, il est grand temps, Monsieur le Président, de réagir, nous faisons tous des économies sauf votre gouvernement.",
+      "sous_theme": "fracture-territoriale",
+      "type_idee": "temoignage",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17220_190225_17059_MD_00676.pdf",
+      "rang": 3,
+      "clef": 3,
+      "texte": "Pourquoi continuer à donner aux anciens présidents au nombre de 4, des bureaux, des secrétaires et tout le reste, la liste serait longue. Dans le privé lorsque vous êtes à la retraite, fini la voiture de fonction, les remboursements de vos déplacements, etc.",
+      "sous_theme": "train-de-vie-etat",
+      "type_idee": "temoignage",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17100_190225_17073_MD_01174.pdf",
+      "rang": 2,
+      "clef": 1,
+      "texte": "Je suis parti à la retraite il y a un peu plus de 10 ans, avec moins de 60 % de mon salaire net. Ces dernières années, compte tenu des charges en constante augmentation, des nouvelles taxes en tout genre et du gel des pensions de retraite, j’ai vu mon pouvoir d’achat diminuer notablement (25 à 30 %).",
+      "sous_theme": "salaires-retraites",
+      "type_idee": "temoignage",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17100_190225_17073_MD_01174.pdf",
+      "rang": 2,
+      "clef": 2,
+      "texte": "Malgré cette pression fiscale sans précédent, supportée principalement par les classes moyennes, non seulement je n’ai noté aucune amélioration des services publics mais une dégradation qui conduit tout un chacun à utiliser encore plus son véhicule.",
+      "sous_theme": "fracture-territoriale",
+      "type_idee": "temoignage",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17100_190225_17073_MD_01174.pdf",
+      "rang": 2,
+      "clef": 3,
+      "texte": "la possibilité de révoquer un élu, si il ne respecte pas les règles et devoirs associés à ses fonctions,",
+      "sous_theme": "role-profils-elus",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17100_190225_17073_MD_01174.pdf",
+      "rang": 2,
+      "clef": 4,
+      "texte": "l'instauration d un référendum d’initiative populaire,",
+      "sous_theme": "ric",
+      "type_idee": "",
+      "pret_a_lemploi": false
+    },
+    {
+      "document": "CC_17460_190225_17102_MD_00830.pdf",
+      "rang": 1,
+      "clef": 1,
+      "texte": "Remplacer les réductions d'impôt (qui par définition n'apportent aucun allègement aux personnes non imposables et augmentent avec le niveau de revenus) par le système des crédits d'impôt qui bénéficie à la totalité des contribuables.",
+      "sous_theme": "niches-fiscales",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17460_190225_17102_MD_00830.pdf",
+      "rang": 1,
+      "clef": 2,
+      "texte": "Inclure dans la composition du Conseil Économique Social et Environnemental (CESE) un nombre significatif (1/3 ?) de membres non élus tirés au sort parmi la population (en assurant une parité hommes / femmes) en âge de voter (inscrite ou non sur les listes électorales). La durée de leur mandat pourrait être fixée à 2 ans.",
+      "sous_theme": "place-des-citoyens",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17460_190225_17102_MD_00830.pdf",
+      "rang": 1,
+      "clef": 3,
+      "texte": "Assurer à l'Assemblée nationale la représentation minoritaire en s'inspirant des règles en vigueur depuis 1983 pour les élections municipales et qui ont fait leurs preuves (le parti ayant recueilli le plus de suffrage obtient 50 % des sièges, les 50 % restant étant répartis à la proportionnelle). Ce système assure une stabilité tout en permettant la représentation réelle des minorités.",
+      "sous_theme": "proportionnelle",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17460_190225_17102_MD_00830.pdf",
+      "rang": 1,
+      "clef": 4,
+      "texte": "Éviter que la « dématérialisation totale » soit un facteur d'exclusion en mettant en place partout sur le territoire des espaces d'accompagnement numérique permettant aux personnes n'utilisant pas ou ne maîtrisant pas les outils et procédures numériques (il y aura toujours environ 20 % de la population dans ce cas) d'être aidées dans l'accomplissement de leurs démarches.",
+      "sous_theme": "relation-usager-services-publics",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17460_190225_17102_MD_00830.pdf",
+      "rang": 1,
+      "clef": 5,
+      "texte": "Programmer la diminution régulière de l'utilisation des énergies fossiles (charbon - pétrole – gaz...) avec un développement parallèle des énergies renouvelables.",
+      "sous_theme": "transition-energetique",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17460_190225_17102_MD_00830.pdf",
+      "rang": 2,
+      "clef": 1,
+      "texte": "Parce que j'ai gagné en 2017 plus (1000 €, 100 € / mois) qu'en 2016 (sur une année), l'État baisse l'AAH de mon concubin de 80 € par mois sur 2019 ; certes ce n'est pas énorme mais du coup notre pouvoir d'achat n'augmente jamais, il baisse même de 20 € par mois en 2019. Le fait est que si je gagne plus ne change en rien l'état d'handicap de mon concubin. Travailler plus, pourquoi !!!!",
+      "sous_theme": "aides-sociales",
+      "type_idee": "temoignage",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17460_190225_17102_MD_00830.pdf",
+      "rang": 2,
+      "clef": 2,
+      "texte": "Depuis janvier 2019, les piles pour ses appareils auditifs sont remboursées 7 € par la CPAM pour une année alors que ça nous coûte 2 paquets de piles 11 €, sachant que ces 2 paquets de piles ne durent que 15 jours, calcul 26 x 11 € = 286 € pour une année de piles remboursé 7 € par la CPAM au lieu de la totalité avant.",
+      "sous_theme": "renforcement-service-public",
+      "type_idee": "temoignage",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17460_190225_17102_MD_00830.pdf",
+      "rang": 2,
+      "clef": 3,
+      "texte": "Nous ne sommes pas forcément malheureux, nous sommes locataires, nous avons un toit, de quoi nous nourrir (+ le jardin potager) mais nous faisons partie d'une catégorie ni pauvres ni riches, mais nous n’arrivons pas financièrement à se faire un peu plaisir, nous ne demandons pas l'aumône mais vivre dignement de notre travail.",
+      "sous_theme": "salaires-retraites",
+      "type_idee": "temoignage",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17460_190225_17102_MD_00830.pdf",
+      "rang": 3,
+      "clef": 1,
+      "texte": "Peine de prison pour les évasions fiscales.",
+      "sous_theme": "fraude-fiscale",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17290_190225_17107_MD_00834.pdf",
+      "rang": 1,
+      "clef": 1,
+      "texte": "Inégalité dans les retraites : mère de cinq enfants, travaille beaucoup, se retrouvant avec une retraite de 600 euros à 64 ans, avec tout un cortège de douleurs paralysantes pour continuer... Combien d'hommes et femmes dans cette situation ?",
+      "sous_theme": "egalite-hommes-femmes",
+      "type_idee": "temoignage",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17290_190225_17107_MD_00834.pdf",
+      "rang": 3,
+      "clef": 1,
+      "texte": "Retraités, notre pouvoir d'achat diminue de plus en plus. Maintenant nous devons choisir entre s'acheter un steak ou aller chez le médecin.",
+      "sous_theme": "cout-denrees-alimentaires",
+      "type_idee": "temoignage",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17290_190225_17107_MD_00834.pdf",
+      "rang": 3,
+      "clef": 2,
+      "texte": "Ne trouvez-vous pas que ce soit totalement injuste d'envoyer les forces de l'ordre tabasser des gens qui ne demandent qu'une chose : pouvoir vivre décemment ?",
+      "sous_theme": "exemplarite-forces-ordre",
+      "type_idee": "temoignage",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17290_190225_17107_MD_00834.pdf",
+      "rang": 4,
+      "clef": 1,
+      "texte": "Qu'une formation à la citoyenneté soit faite dans les écoles au niveau du secondaire, avec prise en compte des enjeux écologiques.",
+      "sous_theme": "ecole-education",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17290_190225_17107_MD_00834.pdf",
+      "rang": 4,
+      "clef": 2,
+      "texte": "Que les recommandations de la Cour des comptes soient prises en compte chaque année dans l'action gouvernementale.",
+      "sous_theme": "cout-services-publics",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17290_190225_17107_MD_00834.pdf",
+      "rang": 9,
+      "clef": 1,
+      "texte": "Il s'agit de créer un droit d'appel pour les victimes en cas de relaxe ou d'acquittement du mis en cause devant le tribunal correctionnel, la cour d'assises et le futur tribunal criminel départemental.",
+      "sous_theme": "justice",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17290_190225_17107_MD_00834.pdf",
+      "rang": 9,
+      "clef": 2,
+      "texte": "Pour la suppression des réductions de peine automatiques.",
+      "sous_theme": "justice",
+      "type_idee": "solution",
+      "pret_a_lemploi": false
+    },
+    {
+      "document": "CC_17290_190225_17107_MD_00834.pdf",
+      "rang": 10,
+      "clef": 1,
+      "texte": "Il faut choisir la décroissance, et non l’augmentation du PIB néfaste à la terre, destruction des matières premières, travail des enfants pour les terres rares pour nos smartphones.",
+      "sous_theme": "modele-economique",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17290_190225_17107_MD_00834.pdf",
+      "rang": 10,
+      "clef": 2,
+      "texte": "Manger : la TVA n’a pas été supprimée pour les produits de première nécessité, pourtant cela a été demandé en 2005. Avec l'euro, la nourriture coûte plus cher.",
+      "sous_theme": "cout-denrees-alimentaires",
+      "type_idee": "temoignage",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17290_190225_17107_MD_00834.pdf",
+      "rang": 10,
+      "clef": 3,
+      "texte": "Il faudrait aider davantage les associations comme « Habitat et humanisme », « la fondation Abbé Pierre » qui créent des logements à loyers modérés avec mixité sociale au cœur des villes et surtout avec accompagnement social, fait par des bénévoles pour aider les familles.",
+      "sous_theme": "logement",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17290_190225_17107_MD_00834.pdf",
+      "rang": 10,
+      "clef": 4,
+      "texte": "Aider au développement d’entreprises où l'homme est au cœur et non le profit, où l’homme passe avant le profit.",
+      "sous_theme": "modele-economique",
+      "type_idee": "",
+      "pret_a_lemploi": false
+    },
+    {
+      "document": "CC_17600_190225_17119_MD_00811.pdf",
+      "rang": 3,
+      "clef": 1,
+      "texte": "Il faudrait augmenter les postes de gendarmerie pour sécuriser nos campagnes.",
+      "sous_theme": "securite-tranquillite-publique",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17600_190225_17119_MD_00811.pdf",
+      "rang": 8,
+      "clef": 1,
+      "texte": "Nul aujourd'hui n’ignore que l’on meurt mal dans notre pays. Les souffrances existent, les dérives existent.",
+      "sous_theme": "fin-de-vie",
+      "type_idee": "temoignage",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17600_190225_17119_MD_00811.pdf",
+      "rang": 8,
+      "clef": 2,
+      "texte": "La légalisation de l’aide active à mourir est une bonne réforme à apporter aux Françaises et aux Français ; de celles qui satisfont la très grande majorité de nos concitoyens.",
+      "sous_theme": "fin-de-vie",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17600_190225_17119_MD_00811.pdf",
+      "rang": 9,
+      "clef": 1,
+      "texte": "Désert médical. Plus de médecin, plus de dentiste. Obtenir un rendez-vous avec un spécialiste relève du miracle, d’où la saturation des urgences.",
+      "sous_theme": "fracture-territoriale",
+      "type_idee": "temoignage",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17600_190225_17119_MD_00811.pdf",
+      "rang": 9,
+      "clef": 2,
+      "texte": "Internet et el grand âge. Lorsque l’on n’est pas \"connecté\", les jours à venir vont être compliqués. D’ici quelques jours, nous allons devoir faire notre déclaration d’impôts – en ligne – Qui va nous aider ?",
+      "sous_theme": "relation-usager-services-publics",
+      "type_idee": "temoignage",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17100_190225_17143_MD_01025.pdf",
+      "rang": 4,
+      "clef": 1,
+      "texte": "Équité dans les salaires de toutes les gammes de salariat en ramenant les différences de 1 à 8 comme il y a un « certain » temps...",
+      "sous_theme": "ecart-remuneration-capital-travail",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17100_190225_17143_MD_01025.pdf",
+      "rang": 4,
+      "clef": 2,
+      "texte": "Remboursement des frais de fonctions sur pièces contrôlées au préalable.",
+      "sous_theme": "role-profils-elus",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17100_190225_17143_MD_01025.pdf",
+      "rang": 4,
+      "clef": 3,
+      "texte": "Alléger le nombre de bureaux qui se superposent dans certains services !",
+      "sous_theme": "rationalisation-administrative",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17100_190225_17143_MD_01025.pdf",
+      "rang": 6,
+      "clef": 1,
+      "texte": "Limiter le nombre de CDD par les entreprises.",
+      "sous_theme": "emploi-conditions-travail",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17100_190225_17143_MD_01025.pdf",
+      "rang": 6,
+      "clef": 2,
+      "texte": "Arrêter les fermetures de classes en maternelles et primaires.",
+      "sous_theme": "ecole-education",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17170_190225_17158_MD_01039.pdf",
+      "rang": 1,
+      "clef": 1,
+      "texte": "Limiter les commissions (des clauses abusives, CNOI, de la codification, de recours contre les décisions de refus de visas...) ou baisser leurs dotations.",
+      "sous_theme": "rationalisation-administrative",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17170_190225_17158_MD_01039.pdf",
+      "rang": 1,
+      "clef": 2,
+      "texte": "Limiter versements aux actionnaires et mieux répartir richesse d'entreprise.",
+      "sous_theme": "ecart-remuneration-capital-travail",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17170_190225_17158_MD_01039.pdf",
+      "rang": 1,
+      "clef": 3,
+      "texte": "Reconnaissance de notre métier par les gouvernants (trop souvent dénigré par rapport aux crèches ou MAM).",
+      "sous_theme": "emploi-conditions-travail",
+      "type_idee": "temoignage",
+      "pret_a_lemploi": false
+    },
+    {
+      "document": "CC_17400_190225_17165_MD_01046.pdf",
+      "rang": 2,
+      "clef": 1,
+      "texte": "Des salariés en C.D.I. (et encore ils ont un contrat) ne peuvent parfois pas se loger tant exorbitants sont les loyers, et en nombre insuffisant. Est-il normal que certaines villes préfèrent payer des amendes plutôt que de construire des logements sociaux (honte à eux).",
+      "sous_theme": "logement",
+      "type_idee": "temoignage",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17400_190225_17165_MD_01046.pdf",
+      "rang": 2,
+      "clef": 2,
+      "texte": "Est-il normal que nos agriculteurs ou producteurs vendent à perte leurs produits ? Et ne puissent vivre de leur labeur ?",
+      "sous_theme": "modele-agricole-alimentation",
+      "type_idee": "temoignage",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17400_190225_17165_MD_01046.pdf",
+      "rang": 3,
+      "clef": 1,
+      "texte": "Mettons la cantine gratuite à tous ces enfants scolarisés. Au moins, chacun aura un repas équilibré et chaud par jour.",
+      "sous_theme": "securite-sociale-alimentaire",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17400_190225_17165_MD_01046.pdf",
+      "rang": 3,
+      "clef": 2,
+      "texte": "Je pense que pour être citoyen à part entière, il est important que toute personne vivant sur le territoire français paye l’impôt selon ses revenus, les plus défavorisés 1 € par mois, donc 12 € par an…",
+      "sous_theme": "effort-fiscal-particuliers",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17400_190225_17165_MD_01046.pdf",
+      "rang": 5,
+      "clef": 1,
+      "texte": "Imposer les multinationales, type GAFA, sur leur part de profit total, proportionnellement aux ventes réalisées sur le territoire français.",
+      "sous_theme": "effort-fiscal-entreprises",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17400_190225_17165_MD_01046.pdf",
+      "rang": 5,
+      "clef": 2,
+      "texte": "Soixante à 80 milliards d’euros d’impôts échappent chaque année à l’État. Mettre en œuvre un véritable plan de lutte contre la fraude et l’optimisation fiscales.",
+      "sous_theme": "fraude-fiscale",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17400_190225_17165_MD_01046.pdf",
+      "rang": 5,
+      "clef": 3,
+      "texte": "La ratification par la France d’accords de libre-échange, façonnés par et au profit des multinationales, menace les consommateurs, l’emploi, la santé, la juste, l’environnement et le climat.",
+      "sous_theme": "integration-europeenne-mondiale",
+      "type_idee": "temoignage",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17400_190225_17165_MD_01046.pdf",
+      "rang": 5,
+      "clef": 4,
+      "texte": "Affirmer plus fermement et transmettre plus efficacement ce levier d’intégration qu’est la laïcité, qui permet de rassembler tous ceux qui vivent en France, quelles que soient leurs origines religieuses ou ethniques, qu’ils soient croyants ou non, sans la moindre distinction.",
+      "sous_theme": "vivre-ensemble",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17400_190225_17165_MD_01046.pdf",
+      "rang": 5,
+      "clef": 5,
+      "texte": "L’administration fiscale connaît en temps réel les rémunérations de chacun. Elle peut donc calculer instantanément le montant de la prime d’activité, qui serait ainsi versée de façon automatique.",
+      "sous_theme": "aides-sociales",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17400_190225_17165_MD_01046.pdf",
+      "rang": 6,
+      "clef": 1,
+      "texte": "Dépendante de ma famille, pour mes déplacements, notamment médicaux car aucune autre possibilité.",
+      "sous_theme": "mobilite",
+      "type_idee": "temoignage",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17220_190225_17193_MD_00670.pdf",
+      "rang": 4,
+      "clef": 1,
+      "texte": "D'autre part, il avait été question d'améliorer la situation des enfants et adultes en situation de handicap. Malheureusement aujourd'hui rien ne change. Toujours pas de places dans la plupart des centres. Toujours pas d'ouverture de postes pour encadrer ces personnes avec tous les besoins qu'ils nécessitent.",
+      "sous_theme": "renforcement-service-public",
+      "type_idee": "temoignage",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17220_190225_17193_MD_00670.pdf",
+      "rang": 4,
+      "clef": 2,
+      "texte": "Quel avenir pour tous les jeunes éducateurs, avec des contrats précaires, des renouvellements sans cesse en CDD.",
+      "sous_theme": "emploi-conditions-travail",
+      "type_idee": "temoignage",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17260_190225_17244_MD_00917.pdf",
+      "rang": 1,
+      "clef": 1,
+      "texte": "Créer des instances de débat, nationalement, régionalement ou localement et informer des résultats.",
+      "sous_theme": "place-des-citoyens",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17260_190225_17244_MD_00917.pdf",
+      "rang": 1,
+      "clef": 2,
+      "texte": "Permettre à chacun de vivre dans un logement décent respectueux des indispensables économies d'énergies.",
+      "sous_theme": "urbanisme-amenagement",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17260_190225_17244_MD_00917.pdf",
+      "rang": 1,
+      "clef": 3,
+      "texte": "Harmoniser la fiscalité au niveau européen.",
+      "sous_theme": "integration-europeenne-mondiale",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17260_190225_17244_MD_00917.pdf",
+      "rang": 1,
+      "clef": 4,
+      "texte": "Rendre le vote obligatoire.",
+      "sous_theme": "processus-electoral",
+      "type_idee": "",
+      "pret_a_lemploi": false
+    },
+    {
+      "document": "CC_17260_190225_17244_MD_00917.pdf",
+      "rang": 2,
+      "clef": 1,
+      "texte": "Installation de panneaux solaires sur toutes les toitures des bâtiments publics, des magasins de grande surface, au-dessus des parkings. Ça évitera de toucher aux zones forestières.",
+      "sous_theme": "urbanisme-amenagement",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17260_190225_17244_MD_00917.pdf",
+      "rang": 2,
+      "clef": 2,
+      "texte": "Fermons des aéroports qui ne satisfont que l'égo de quelques maires ou députés... et rendons ces surfaces à l'agriculture. Cela évitera des pratiques intensives et des consommations de produits chimiques hautement nocifs.",
+      "sous_theme": "modele-agricole-alimentation",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17260_190225_17244_MD_00917.pdf",
+      "rang": 3,
+      "clef": 1,
+      "texte": "La France doit rattraper son retard pour le développement des énergies renouvelables : 16 % de production contre 30 % dans l'Union européenne.",
+      "sous_theme": "transition-energetique",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17260_190225_17244_MD_00917.pdf",
+      "rang": 3,
+      "clef": 2,
+      "texte": "Côté transports, l'avion low cost est moins cher que le train pour se rendre dans des villes françaises, BORDEAUX-LYON par exemple. Les compagnies à bas coûts devraient être plus taxées et le coût d'un trajet en train moins cher.",
+      "sous_theme": "mobilite",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17260_190225_17244_MD_00917.pdf",
+      "rang": 4,
+      "clef": 1,
+      "texte": "Attribuer le CICE que pour les petites et moyennes entreprises (pas celles du CAC 40).",
+      "sous_theme": "economie-locale",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17260_190225_17244_MD_00917.pdf",
+      "rang": 4,
+      "clef": 2,
+      "texte": "Favoriser une agriculture raisonnée et non au développement des fermes usines.",
+      "sous_theme": "modele-agricole-alimentation",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17260_190225_17244_MD_00917.pdf",
+      "rang": 4,
+      "clef": 3,
+      "texte": "Favoriser le ferroutage car bien moins polluant.",
+      "sous_theme": "transition-energetique",
+      "type_idee": "",
+      "pret_a_lemploi": false
+    },
+    {
+      "document": "CC_17260_190225_17244_MD_00917.pdf",
+      "rang": 6,
+      "clef": 1,
+      "texte": "Aider les agriculteurs et viticulteurs à sortir des pesticides.",
+      "sous_theme": "soin-du-vivant-biodiversite",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17260_190225_17244_MD_00917.pdf",
+      "rang": 6,
+      "clef": 2,
+      "texte": "Les laboratoires pharmaceutiques doivent être au service des malades et non de la finance.",
+      "sous_theme": "fin-privatisations",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17260_190225_17244_MD_00917.pdf",
+      "rang": 6,
+      "clef": 3,
+      "texte": "Plus de poisons pour nos enfants : perturbateurs endocriniens ou autres…",
+      "sous_theme": "soin-du-vivant-biodiversite",
+      "type_idee": "temoignage",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17150_190225_17263_MD_00988.pdf",
+      "rang": 3,
+      "clef": 1,
+      "texte": "Égalité de tous devant la loi (pas plus de \"non-lieux\" pour les hommes politiques que pour le peuple).",
+      "sous_theme": "justice",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17150_190225_17263_MD_00988.pdf",
+      "rang": 3,
+      "clef": 2,
+      "texte": "Ne plus fermer les hôpitaux sous prétexte de sécurité mais leur donner les moyens d'assurer des prises en charge de qualité grâce à un personnel suffisant et un matériel adapté.",
+      "sous_theme": "renforcement-service-public",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17150_190225_17263_MD_00988.pdf",
+      "rang": 3,
+      "clef": 3,
+      "texte": "Simplification administrative.",
+      "sous_theme": "rationalisation-administrative",
+      "type_idee": "",
+      "pret_a_lemploi": false
+    },
+    {
+      "document": "CC_17160_190225_17290_MD_00964.pdf",
+      "rang": 1,
+      "clef": 1,
+      "texte": "Écoles publiques en détresse, la menace des fermetures en milieu rural est catastrophique pour les dynamiques locales.",
+      "sous_theme": "ecole-education",
+      "type_idee": "temoignage",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17160_190225_17290_MD_00964.pdf",
+      "rang": 1,
+      "clef": 2,
+      "texte": "Les conditions d'accueil dans les hôpitaux sont parfois à la limite de la moralité, les délais de consultation sont parfois de plusieurs mois, les populations doivent se déplacer parfois à plusieurs centaines de kilomètres selon les pathologies, quand elles ne renoncent pas tout bonnement à se faire soigner !!",
+      "sous_theme": "renforcement-service-public",
+      "type_idee": "temoignage",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17780_190225_17375_MD_00871.pdf",
+      "rang": 1,
+      "clef": 1,
+      "texte": "Taxation de toutes les transactions financières.",
+      "sous_theme": "taxation-financiere",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17780_190225_17375_MD_00871.pdf",
+      "rang": 1,
+      "clef": 2,
+      "texte": "Nationalisation des autoroutes.",
+      "sous_theme": "fin-privatisations",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17780_190225_17375_MD_00871.pdf",
+      "rang": 1,
+      "clef": 3,
+      "texte": "Accès à l'enseignement supérieur et aux « grandes écoles » pour TOUS. Enseignement de qualité (moyens et personnels) pour tous, dès la maternelle et quel que soit le quartier ou territoire.",
+      "sous_theme": "ecole-education",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17780_190225_17375_MD_00871.pdf",
+      "rang": 1,
+      "clef": 4,
+      "texte": "Pas plus de 2 mandats par élu.",
+      "sous_theme": "processus-electoral",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17150_190225_17410_MD_01147.pdf",
+      "rang": 3,
+      "clef": 1,
+      "texte": "En 2014, nous avons dû payer une taxe d’aménagement suite aux travaux de rénovation que nous avons menés dans notre maison. Nous n’étions pas prévenus de l’existence d’une telle taxe d’un montant si élevé qui n’est en rien justifié bien au contraire.",
+      "sous_theme": "urbanisme-amenagement",
+      "type_idee": "temoignage",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17150_190225_17410_MD_01147.pdf",
+      "rang": 4,
+      "clef": 1,
+      "texte": "Nous souhaiterions également que les services communaux et les services fiscaux s’entendent pour rendre accessibles au public le calcul des impôts locaux, leurs montants, les raisons d’éventuelles exemptions, augmentations ou diminutions.",
+      "sous_theme": "cout-services-publics",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17150_190225_17410_MD_01147.pdf",
+      "rang": 5,
+      "clef": 1,
+      "texte": "Il faut généraliser la participation aux bénéfices dans les entreprises, et l'augmenter pour qu'elle soit suffisamment motivante pour les employés",
+      "sous_theme": "ecart-remuneration-capital-travail",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17150_190225_17410_MD_01147.pdf",
+      "rang": 5,
+      "clef": 2,
+      "texte": "Si la PMA doit être utilisée pour convenances personnelles (célibataire ou couple homosexuel féminin), ce n'est plus un acte médical et ne doit pas être remboursée par la Sécurité sociale.",
+      "sous_theme": "lgbtq",
+      "type_idee": "solution",
+      "pret_a_lemploi": false
+    },
+    {
+      "document": "CC_17150_190225_17410_MD_01147.pdf",
+      "rang": 5,
+      "clef": 3,
+      "texte": "Nous demandons au gouvernement d'inciter les immigrés et leurs descendants français bien intégrés et devenus républicains de convaincre leurs compatriotes qui veulent vivre en France à devenir français, et à épouser les lois et coutumes françaises.",
+      "sous_theme": "accueil-integration-migrants",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17250_190225_17453_MD_01010.pdf",
+      "rang": 2,
+      "clef": 1,
+      "texte": "Fin du CICE pour les grands groupes (MacDo, Google, Amazon, Carrefour, etc.). Maintien du CICE pour les petites et moyennes entreprises.",
+      "sous_theme": "economie-locale",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17250_190225_17453_MD_01010.pdf",
+      "rang": 2,
+      "clef": 2,
+      "texte": "Fin des indemnités présidentielles à vie.",
+      "sous_theme": "train-de-vie-etat",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17250_190225_17453_MD_01010.pdf",
+      "rang": 3,
+      "clef": 1,
+      "texte": "Minimum signifie qu'en dessous de cette somme il est inconcevable de vivre, alors où j'en suis avec 700 €/mois de retraite ? Passé aux oubliettes ? Bien sur que non, puisque l'État pense que j'ai trop d'argent, alors on m'a supprimé l'allocation logement de 120 € sous prétexte que j'avais trop de revenus.",
+      "sous_theme": "aides-sociales",
+      "type_idee": "temoignage",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17250_190225_17453_MD_01010.pdf",
+      "rang": 3,
+      "clef": 2,
+      "texte": "Et les loyers ? Ne pourraient-ils pas baisser un peu ? Je suis en colocation et je paye 400 € par mois - Je vous laisse faire le calcul...",
+      "sous_theme": "logement",
+      "type_idee": "temoignage",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17250_190225_17453_MD_01010.pdf",
+      "rang": 5,
+      "clef": 1,
+      "texte": "Interdiction de faire de l'argent sur les personnes âgées.",
+      "sous_theme": "fin-privatisations",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    },
+    {
+      "document": "CC_17250_190225_17453_MD_01010.pdf",
+      "rang": 5,
+      "clef": 2,
+      "texte": "Fin du travail détaché : il est anormal qu'une personne qui travaille sur le territoire français ne bénéficie pas du même salaire et des mêmes droits. Toute personne étant autorisée à travailler sur le territoire français doit être à égalité avec un citoyen français et son employeur doit cotiser à la même hauteur qu'un employeur français.",
+      "sous_theme": "emploi-conditions-travail",
+      "type_idee": "solution",
+      "pret_a_lemploi": true
+    }
+  ]
+}

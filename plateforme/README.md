@@ -41,7 +41,7 @@ Créez votre fichier `.env` local à partir du modèle, puis lancez l'applicatio
 ```sh
 cp .env.example .env
 uv sync # Installe les dépendances Python sur votre machine.
-DJANGO_ENV=LOCAL bash scripts/pre_run.sh # migrate + jeu d'essai (extraits Chabin, thématiques).
+DJANGO_ENV=LOCAL bash scripts/pre_run.sh # migrate + jeu d'essai (extraits Chabin, thématiques, idées).
 uv run python manage.py createsuperuser # Crée un superutilisateur.
 uv run python manage.py runserver
 ```
@@ -105,6 +105,13 @@ sur [Mattermost 15: Cahiers D&A Dev](https://mattermost.services.dataforgood.fr/
   et `change_thematique` peuvent y modifier la `description` publique sans
   altérer la structure figée (`nom`, `parent`, `slug`, `ordre`). En `LOCAL` et
   `STAGING`, un aperçu provisoire est consultable sur `/thematiques/`.
+  Les idées découpées (`Idee`) peuvent être chargées de façon idempotente
+  (clé `(contribution, clef)`) par `uv run python manage.py charger_idees`
+  (qui s'appuie sur `cahiers/chargement.py`). En `LOCAL` et `STAGING`, la
+  commande charge par défaut le jeu d'essai `cahiers/data/idees_mock.json`
+  (extraits issus des contributions Chabin) ; en `PROD`, `--fichier` est
+  obligatoire. Par défaut, les idées déjà présentes en base sont préservées
+  (utiliser `--ecraser-existantes` pour les réinitialiser depuis le JSON).
 
 ## La charte graphique
 
@@ -131,6 +138,7 @@ les étapes lisent ces tables, pas les PDF. PostgreSQL fait référence.
 | `Transcription` | page et run de transcription           | texte, qualité entre 0 et 1, chemin des sorties lourdes (ALTO, images) hors base                                        |
 | `Contribution`  | contribution et run de délimitation    | de (page, x, y) à (page, x, y), en points PDF ; publiable ou non ; texte s'il a été lu                                  |
 | `Thematique`    | thème principal ou sous-thème          | taxonomie à 2 niveaux stricts (`parent` nullable), `slug` stable unique, `ordre` relatif au parent, `description` publique |
+| `Idee`          | idée extraite d'une contribution       | lien vers `Contribution` et sous-thème `Thematique`, `clef` optionnelle unique par contribution, texte brut, `type_idee` (`solution` / `temoignage`, optionnel au départ), `pret_a_lemploi`, `longueur` calculée |
 
 Le fichier PDF (`CC_01000_190304_01053_MD_15462.pdf`) et le numéro de page,
 à partir de 1, désignent une page partout, dans `analyse/` comme ici.
@@ -154,7 +162,7 @@ Puis :
 ```sh
 cp .env.example .env
 uv sync
-DJANGO_ENV=LOCAL bash scripts/pre_run.sh  # migrate + extraits Chabin + thématiques (jeu d'essai)
+DJANGO_ENV=LOCAL bash scripts/pre_run.sh  # migrate + extraits Chabin + thématiques + idées (jeu d'essai)
 uv run python manage.py charger_communes
 uv run python manage.py charger_corpus  # si les sorties d'analyse/ sont là
 uv run python manage.py charger_contributions  # après python -m decoupage.delimitation

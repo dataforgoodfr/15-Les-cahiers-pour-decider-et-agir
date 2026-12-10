@@ -179,6 +179,7 @@ data/
 plateforme/cahiers/data/*
 !plateforme/cahiers/data/cahiers_chabin_extraits.json
 !plateforme/cahiers/data/thematiques_mock.csv
+!plateforme/cahiers/data/idees_mock.json
 
 # Fichiers générés par PyCharm
 .idea/

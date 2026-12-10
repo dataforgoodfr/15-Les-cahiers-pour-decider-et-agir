@@ -94,3 +94,30 @@ class DroitsThematiquesTests(TestCase):
             with self.subTest(action=action):
                 url = reverse(f"wagtailsnippets_cahiers_thematique:{action}", args=args)
                 self.assertRedirects(self.client.get(url), reverse("wagtailadmin_home"))
+
+    def test_filtre_theme_ne_liste_que_les_themes_principaux(self):
+        fiscalite = Thematique.objects.create(
+            nom="Fiscalité", slug="fiscalite", ordre=2
+        )
+        ric = Thematique.objects.create(
+            nom="RIC", slug="ric", parent=self.thematique, ordre=1
+        )
+        Thematique.objects.create(
+            nom="ISF", slug="isf", parent=fiscalite, ordre=1
+        )
+        self.connecter("Editors")
+        url = reverse("wagtailsnippets_cahiers_thematique:list")
+
+        reponse = self.client.get(url)
+        champ_theme = reponse.context["filters"].form.fields["theme"]
+        self.assertEqual(champ_theme.label, "Thème")
+        self.assertEqual(
+            list(champ_theme.queryset), [self.thematique, fiscalite]
+        )
+
+        # Filtrer sur Démocratie retourne Démocratie et son sous-thème RIC, pas Fiscalité/ISF.
+        reponse_filtree = self.client.get(url, {"theme": self.thematique.pk})
+        self.assertEqual(
+            list(reponse_filtree.context["object_list"]),
+            [self.thematique, ric],
+        )

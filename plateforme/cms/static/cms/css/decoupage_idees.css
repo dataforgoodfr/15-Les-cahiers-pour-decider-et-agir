@@ -1,0 +1,336 @@
+/* Styles de l'atelier de découpage des contributions en idées (#291).
+ * Préfixés par `.decoupage-` pour rester isolés des feuilles Wagtail Admin.
+ */
+
+.decoupage-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.decoupage-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 0.25rem;
+    border: 1px solid var(--w-color-border-furniture, #d9d9d9);
+    background: var(--w-color-surface-header, #f6f6f6);
+    color: var(--w-color-text-label, #2e1f5e);
+    font-size: 0.875rem;
+}
+
+.decoupage-filtres {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.75rem 1rem;
+    padding: 1rem;
+    margin-bottom: 1.25rem;
+    border: 1px solid var(--w-color-border-furniture, #d9d9d9);
+    border-radius: 0.25rem;
+    background: var(--w-color-surface-field, #fff);
+}
+
+.decoupage-filtres__champ {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 12rem;
+}
+
+.decoupage-filtres__champ--large {
+    flex: 1 1 16rem;
+}
+
+.decoupage-filtres__actions {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.decoupage-apercu {
+    max-width: 36rem;
+    line-height: 1.4;
+}
+
+.decoupage-meta {
+    font-size: 0.8125rem;
+    color: var(--w-color-text-meta, #5c5c5c);
+}
+
+.decoupage-vide {
+    padding: 1rem;
+    border: 1px dashed var(--w-color-border-furniture, #d9d9d9);
+    border-radius: 0.25rem;
+    color: var(--w-color-text-meta, #5c5c5c);
+}
+
+.decoupage-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.25rem;
+}
+
+/* Badges */
+.decoupage-badge {
+    display: inline-block;
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.decoupage-badge--ok {
+    background: #dff3e4;
+    color: #165c2d;
+}
+
+.decoupage-badge--brouillon {
+    background: #fef3cd;
+    color: #7c5200;
+}
+
+.decoupage-badge--solution {
+    background: #dceeff;
+    color: #0b4a8c;
+}
+
+.decoupage-badge--temoignage {
+    background: #efe3ff;
+    color: #54238c;
+}
+
+.decoupage-badge--neutre {
+    background: #ececec;
+    color: #4a4a4a;
+}
+
+/* Atelier de découpage : barre supérieure et grille 2 colonnes */
+.decoupage-barre-haut {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.decoupage-barre-haut__infos,
+.decoupage-barre-haut__nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+}
+
+.decoupage-grille {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+@media (max-width: 1024px) {
+    .decoupage-grille {
+        grid-template-columns: 1fr;
+    }
+}
+
+.decoupage-panneau {
+    border: 1px solid var(--w-color-border-furniture, #d9d9d9);
+    border-radius: 0.35rem;
+    background: var(--w-color-surface-page, #fff);
+    padding: 1.25rem;
+}
+
+.decoupage-panneau__entete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.decoupage-panneau__entete h2 {
+    margin: 0;
+    font-size: 1.125rem;
+}
+
+.decoupage-selection-barre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.6rem 0.75rem;
+    margin-bottom: 0.75rem;
+    border-radius: 0.25rem;
+    background: var(--w-color-surface-header, #f6f6f6);
+    color: var(--w-color-text-label, #2e1f5e);
+    border: 1px solid var(--w-color-border-furniture, #d9d9d9);
+}
+
+.decoupage-texte-source {
+    white-space: pre-wrap;
+    line-height: 1.65;
+    font-size: 0.95rem;
+    padding: 1rem;
+    border-radius: 0.25rem;
+    border: 1px solid var(--w-color-border-furniture, #d9d9d9);
+    background: var(--w-color-surface-field, #fafafa);
+    color: var(--w-color-text-context, #262626);
+    max-height: 70vh;
+    overflow-y: auto;
+    user-select: text;
+}
+
+.decoupage-extrait {
+    background: #fff1a8;
+    color: #1f1f1f;
+    padding: 0.05rem 0.15rem;
+    border-radius: 0.15rem;
+    cursor: pointer;
+}
+
+.decoupage-extrait:hover {
+    background: #ffe066;
+}
+
+.decoupage-extrait--actif {
+    background: #b8e1ff;
+    outline: 2px solid #0b6bcb;
+}
+
+.decoupage-legende {
+    margin-top: 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Liste et navigation des idées de la contribution */
+.decoupage-liste-idees ul {
+    list-style: none;
+    margin: 0 0 0.75rem;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-height: 18rem;
+    overflow-y: auto;
+}
+
+.decoupage-item-idee {
+    display: block;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--w-color-border-furniture, #d9d9d9);
+    border-radius: 0.25rem;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.decoupage-item-idee:hover {
+    border-color: var(--w-color-primary, #007d7e);
+}
+
+.decoupage-item-idee--actif {
+    border-color: var(--w-color-primary, #007d7e);
+    box-shadow: inset 3px 0 0 var(--w-color-primary, #007d7e);
+    background: var(--w-color-surface-header, #f3f8f8);
+    color: var(--w-color-text-label, #2e1f5e);
+}
+
+.decoupage-item-idee__entete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.25rem;
+}
+
+.decoupage-item-idee__num {
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.decoupage-item-idee__theme {
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 0.15rem;
+}
+
+.decoupage-item-idee__extrait {
+    font-size: 0.85rem;
+    color: var(--w-color-text-meta, #5c5c5c);
+}
+
+.decoupage-nav-idees {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid var(--w-color-border-furniture, #d9d9d9);
+}
+
+/* Formulaire d'idée */
+.decoupage-formulaire-bloc h3 {
+    margin: 0.25rem 0 0.75rem;
+    font-size: 1rem;
+}
+
+.decoupage-champ {
+    margin-bottom: 1rem;
+}
+
+.decoupage-champ label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.decoupage-champ__label-ligne {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.decoupage-champ textarea,
+.decoupage-champ select {
+    width: 100%;
+}
+
+.decoupage-checkbox-label {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+.decoupage-avertissement {
+    color: #9a3412;
+    font-weight: 600;
+}
+
+.decoupage-form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.decoupage-form-suppression {
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--w-color-border-furniture, #d9d9d9);
+}

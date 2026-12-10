@@ -1,0 +1,125 @@
+{% extends "wagtailadmin/generic/base.html" %}
+{% load static wagtailadmin_tags %}
+
+{% block extra_css %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'cms/css/decoupage_idees.css' %}">
+{% endblock %}
+
+{% block main_content %}
+    <div class="decoupage-stats">
+        <span class="decoupage-stat"><strong>{{ total_contributions }}</strong> contributions avec texte</span>
+        <span class="decoupage-stat decoupage-stat--ok"><strong>{{ total_decoupees }}</strong> déjà découpées</span>
+        <span class="decoupage-stat decoupage-stat--todo"><strong>{{ total_a_decouper }}</strong> à découper</span>
+    </div>
+
+    <form method="get" class="decoupage-filtres" role="search">
+        <div class="decoupage-filtres__champ">
+            <label for="filtre-etat">État</label>
+            <select id="filtre-etat" name="etat">
+                <option value="toutes" {% if etat == "toutes" %}selected{% endif %}>Toutes</option>
+                <option value="a_decouper" {% if etat == "a_decouper" %}selected{% endif %}>À découper (sans idée)</option>
+                <option value="decoupees" {% if etat == "decoupees" %}selected{% endif %}>Déjà découpées</option>
+            </select>
+        </div>
+
+        <div class="decoupage-filtres__champ">
+            <label for="filtre-document">Cahier / commune</label>
+            <select id="filtre-document" name="document">
+                <option value="">Tous les cahiers</option>
+                {% for doc in documents %}
+                    <option value="{{ doc.pk }}" {% if document_id == doc.pk|stringformat:"s" %}selected{% endif %}>
+                        {% if doc.commune %}{{ doc.commune.nom }} — {% endif %}{{ doc.fichier }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="decoupage-filtres__champ decoupage-filtres__champ--large">
+            <label for="filtre-q">Recherche</label>
+            <input
+                id="filtre-q"
+                type="search"
+                name="q"
+                value="{{ recherche }}"
+                placeholder="Mot dans le texte, commune ou fichier…"
+            />
+        </div>
+
+        <div class="decoupage-filtres__actions">
+            <button type="submit" class="button">Filtrer</button>
+            {% if etat != "toutes" or document_id or recherche %}
+                <a href="{% url 'cms_contributions_liste' %}" class="button button-secondary">Réinitialiser</a>
+            {% endif %}
+        </div>
+    </form>
+
+    {% if page_obj.object_list %}
+        <table class="listing">
+            <thead>
+                <tr>
+                    <th>Contribution</th>
+                    <th>Extrait</th>
+                    <th>Idées</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for contrib in page_obj %}
+                    <tr>
+                        <td class="title">
+                            <div class="title-wrapper">
+                                <a href="{% url 'cms_contribution_decouper' contrib.pk %}">
+                                    {% if contrib.document.commune %}{{ contrib.document.commune.nom }} — {% endif %}
+                                    n°&nbsp;{{ contrib.rang }}
+                                </a>
+                            </div>
+                            <div class="decoupage-meta">{{ contrib.document.fichier }}</div>
+                        </td>
+                        <td>
+                            <div class="decoupage-apercu">{{ contrib.texte|truncatechars:140 }}</div>
+                        </td>
+                        <td>
+                            {% if contrib.nb_idees %}
+                                <span class="decoupage-badge decoupage-badge--ok">
+                                    {{ contrib.nb_idees }} idée{{ contrib.nb_idees|pluralize }}
+                                </span>
+                                <div class="decoupage-meta">
+                                    dont {{ contrib.nb_idees_pretes }} prête{{ contrib.nb_idees_pretes|pluralize }}
+                                </div>
+                            {% else %}
+                                <span class="decoupage-badge decoupage-badge--neutre">Aucune idée</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{% url 'cms_contribution_decouper' contrib.pk %}" class="button button-small button-secondary">
+                                Découper
+                            </a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% if page_obj.paginator.num_pages > 1 %}
+            <nav class="decoupage-pagination" aria-label="Pagination des contributions">
+                {% if page_obj.has_previous %}
+                    <a class="button button-secondary button-small" href="?etat={{ etat }}&document={{ document_id }}&q={{ recherche|urlencode }}&page={{ page_obj.previous_page_number }}">
+                        ← Précédente
+                    </a>
+                {% endif %}
+                <span class="decoupage-meta">
+                    Page {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
+                    ({{ page_obj.paginator.count }} contribution{{ page_obj.paginator.count|pluralize }})
+                </span>
+                {% if page_obj.has_next %}
+                    <a class="button button-secondary button-small" href="?etat={{ etat }}&document={{ document_id }}&q={{ recherche|urlencode }}&page={{ page_obj.next_page_number }}">
+                        Suivante →
+                    </a>
+                {% endif %}
+            </nav>
+        {% endif %}
+    {% else %}
+        <p class="decoupage-vide">Aucune contribution ne correspond aux filtres sélectionnés.</p>
+    {% endif %}
+{% endblock %}
