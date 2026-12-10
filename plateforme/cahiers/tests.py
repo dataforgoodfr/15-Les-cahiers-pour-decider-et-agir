@@ -1043,8 +1043,9 @@ class ChargerIdeesTests(TestCase):
         return fichier
 
     def test_chargement_mock_complet_fidelite_et_idempotence(self):
-        call_command("charger_chabin_extraits", stdout=StringIO())
-        call_command("charger_thematiques", stdout=StringIO())
+        with override_settings(ENV="LOCAL"):
+            call_command("charger_chabin_extraits", stdout=StringIO())
+            call_command("charger_thematiques", stdout=StringIO())
 
         for env in ("LOCAL", "STAGING"):
             with self.subTest(env=env), override_settings(ENV=env):
