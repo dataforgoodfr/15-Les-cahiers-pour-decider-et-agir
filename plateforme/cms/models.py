@@ -1,4 +1,5 @@
 from django.db import models
+from wagtail.fields import RichTextField
 from wagtail.models import Page
 
 
@@ -11,5 +12,9 @@ class HomePage(Page):
 
     content_panels = Page.content_panels + ["hero_text"]
 
+class EditorialPage(Page):
+    """Modele de page pour un article éditorial"""
 
-# Create your models here.
+    body = RichTextField(blank=True, help_text="Texte affiché dans la section principale de la page")
+
+    content_panels = Page.content_panels + ["body"]
