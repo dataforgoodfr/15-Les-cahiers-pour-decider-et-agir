@@ -12,6 +12,7 @@ Toutes sous Licence Ouverte 2.0 : « Source : Insee », « Source : IGN ».
 """
 
 import csv
+import gzip
 import io
 import json
 import urllib.request
@@ -39,6 +40,27 @@ PIVOT = "2019-01-01"
 # Un mouvement peut mener à un code lui-même disparu : on suit la chaîne, avec
 # une borne contre les boucles.
 CHAINE_MAX = 10
+
+ARCHIVE_DEFAUT = Path(__file__).resolve().parent / "data" / "territoires_2019.json.gz"
+CHAMPS_COMMUNE = (
+    "code",
+    "type",
+    "nom",
+    "departement",
+    "commune_parente",
+    "population",
+    "latitude",
+    "longitude",
+    "code_courant",
+    "nom_courant",
+)
+SOURCES_DONNEES = {
+    "attribution": "Source : Insee ; Source : IGN (Licence Ouverte 2.0)",
+    "cog_2019": "https://www.insee.fr/fr/information/3720946",
+    "populations_2017": "https://www.insee.fr/fr/statistiques/4265429",
+    "cog_courant": "https://www.insee.fr/fr/information/8740222",
+    "centres": "https://geo.api.gouv.fr",
+}
 
 
 def telecharger(url: str, cache: Path) -> bytes:
@@ -244,4 +266,60 @@ def lire(cache: Path) -> tuple[dict, dict, dict[str, Commune]]:
         if commune.code_courant == commune.code and commune.code in coordonnees:
             commune.latitude, commune.longitude = coordonnees[commune.code]
 
+    return regions, departements, communes
+
+
+def ecrire_archive(
+    fichier: Path,
+    regions: dict[str, str],
+    departements: dict[str, tuple[str, str]],
+    communes: dict[str, Commune],
+) -> None:
+    """Écrit le référentiel consolidé en JSON (compressé gzip si `.gz`)."""
+    donnees = {
+        "version": 1,
+        "sources": SOURCES_DONNEES,
+        "regions": dict(sorted(regions.items())),
+        "departements": {
+            code: [nom, reg] for code, (nom, reg) in sorted(departements.items())
+        },
+        "champs_commune": list(CHAMPS_COMMUNE),
+        "communes": [
+            [getattr(communes[code], champ) for champ in CHAMPS_COMMUNE]
+            for code in sorted(communes)
+        ],
+    }
+    brut = json.dumps(donnees, ensure_ascii=False, separators=(",", ":")).encode(
+        "utf-8"
+    )
+    fichier.parent.mkdir(parents=True, exist_ok=True)
+    if fichier.suffix == ".gz":
+        with (
+            fichier.open("wb") as sortie,
+            gzip.GzipFile(
+                filename="", mode="wb", fileobj=sortie, compresslevel=9, mtime=0
+            ) as gz,
+        ):
+            gz.write(brut)
+    else:
+        fichier.write_bytes(brut)
+
+
+def lire_archive(
+    fichier: Path,
+) -> tuple[dict[str, str], dict[str, tuple[str, str]], dict[str, Commune]]:
+    """Lit le référentiel consolidé depuis un fichier JSON ou JSON gzippé."""
+    brut = fichier.read_bytes()
+    if fichier.suffix == ".gz":
+        brut = gzip.decompress(brut)
+    donnees = json.loads(brut.decode("utf-8"))
+    regions = dict(donnees["regions"])
+    departements = {
+        code: (nom, reg) for code, (nom, reg) in donnees["departements"].items()
+    }
+    champs = donnees["champs_commune"]
+    communes: dict[str, Commune] = {}
+    for ligne in donnees["communes"]:
+        commune = Commune(**dict(zip(champs, ligne, strict=True)))
+        communes[commune.code] = commune
     return regions, departements, communes
