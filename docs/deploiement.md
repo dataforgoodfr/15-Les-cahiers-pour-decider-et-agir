@@ -46,7 +46,7 @@ flowchart LR
     CI -->|Succès sur main| CD["GitHub Actions : Workflow 'deploy'"]
     CD -->|Token du compte alias Developer| CC["Clever Cloud : staging_app"]
     CC --> HookBuild["Post-Build : collectstatic (WhiteNoise)"]
-    HookBuild --> HookRun["Pre-Run : migrate + charger_chabin_extraits + initialiser_admin"]
+    HookBuild --> HookRun["Pre-Run : migrate + communes + admin + jeu d'essai"]
     HookRun --> Gunicorn["uv run gunicorn config.wsgi"]
     CC --- PG[("staging_postgres")]
     CC --- Cellar[("staging_cellar_cahiers_citoyens")]
@@ -75,7 +75,7 @@ flowchart LR
 | `CC_APP_FOLDER` | `plateforme` | Indique à Clever Cloud le sous-dossier de l'application dans le monorepo |
 | `CC_PYTHON_UV_RUN_COMMAND` | `uv run gunicorn config.wsgi` | Commande de démarrage du serveur WSGI (écoute sur `PORT`) |
 | `CC_POST_BUILD_HOOK` | `bash plateforme/scripts/post_build.sh` | Rassemble les fichiers statiques pour WhiteNoise (script versionné) |
-| `CC_PRE_RUN_HOOK` | `bash plateforme/scripts/pre_run.sh` | Migrations + jeu d'essai (LOCAL/STAGING) + admin (script versionné) |
+| `CC_PRE_RUN_HOOK` | `bash plateforme/scripts/pre_run.sh` | Migrations + communes 2019 + admin + jeu d'essai (LOCAL/STAGING) (script versionné) |
 | `DJANGO_SECRET_KEY` | `<chaîne-aléatoire-longue>` | Clé cryptographique Django |
 | `DJANGO_ALLOWED_HOSTS` | `<domaine-staging>.cleverapps.io` | Domaines autorisés (séparés par des virgules) |
 | `DJANGO_SUPERUSER_USERNAME` | `admin` | Identifiant du compte superutilisateur initial |

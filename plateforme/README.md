@@ -41,7 +41,7 @@ Créez votre fichier `.env` local à partir du modèle, puis lancez l'applicatio
 ```sh
 cp .env.example .env
 uv sync # Installe les dépendances Python sur votre machine.
-DJANGO_ENV=LOCAL bash scripts/pre_run.sh # migrate + jeu d'essai (extraits Chabin, thématiques, idées).
+DJANGO_ENV=LOCAL bash scripts/pre_run.sh # migrate + communes 2019 + jeu d'essai (extraits Chabin, thématiques, idées).
 uv run python manage.py createsuperuser # Crée un superutilisateur.
 uv run python manage.py runserver
 ```
@@ -61,11 +61,15 @@ sur [Mattermost 15: Cahiers D&A Dev](https://mattermost.services.dataforgood.fr/
 - `territoires` : régions, départements et communes **au 1er janvier 2019**,
   le millésime des codes INSEE des cahiers. Communes déléguées, associées et
   arrondissements y sont rattachés à leur commune parente ; le découpage actuel
-  n'est qu'une annotation (`code_courant`, `nom_courant`). Chargés par
-  `uv run python manage.py charger_communes`, depuis l'INSEE (COG 2019,
-  populations municipales 2017) et geo.api.gouv.fr (centres actuels). Sources
-  sous Licence Ouverte : toute publication porte « Source : Insee » et
-  « Source : IGN ». Mayotte n'a pas de population légale 2017.
+  n'est qu'une annotation (`code_courant`, `nom_courant`). Chargés
+  automatiquement par `scripts/pre_run.sh` via `uv run python manage.py
+  charger_communes`, depuis l'archive consolidée embarquée
+  `territoires/data/territoires_2019.json.gz` (no-op si déjà en base ;
+  `--forcer` pour recharger, `--sources-publiques` / `--exporter` pour lire ou
+  régénérer depuis l'INSEE — COG 2019, populations municipales 2017 — et
+  geo.api.gouv.fr — centres actuels). Sources sous Licence Ouverte : toute
+  publication porte « Source : Insee » et « Source : IGN ». Mayotte n'a pas de
+  population légale 2017.
 - `cahiers` : les documents du versement (cahiers, courriers, comptes rendus),
   leurs pages, et les contributions qu'on y délimite. Document et pages sont
   la provenance, jamais réécrite ; une délimitation est une couche, rattachée
@@ -162,8 +166,7 @@ Puis :
 ```sh
 cp .env.example .env
 uv sync
-DJANGO_ENV=LOCAL bash scripts/pre_run.sh  # migrate + extraits Chabin + thématiques + idées (jeu d'essai)
-uv run python manage.py charger_communes
+DJANGO_ENV=LOCAL bash scripts/pre_run.sh  # migrate + communes 2019 + extraits Chabin + thématiques + idées (jeu d'essai)
 uv run python manage.py charger_corpus  # si les sorties d'analyse/ sont là
 uv run python manage.py charger_contributions  # après python -m decoupage.delimitation
 uv run python manage.py charger_extraits  # après python -m panels.selection
@@ -184,11 +187,11 @@ Le plan complet est dans [`docs/deploiement.md`](../docs/deploiement.md).
 
 `plateforme/deploy_env.sh` provisionne un environnement de bout en bout :
 liaison de l'app et des add-ons, Force HTTPS, variables d'environnement,
-domaine, `clever deploy`, puis seed (communes, extraits Chabin, admin).
-Idempotent et relançable. Les hooks Clever Cloud (`CC_POST_BUILD_HOOK`,
-`CC_PRE_RUN_HOOK`) pointent vers les scripts versionnés
-`plateforme/scripts/post_build.sh` et `pre_run.sh`. Pré-requis : `clever login`,
-et une clé SSH pour le seed (`clever ssh`).
+domaine et `clever deploy`. Idempotent et relançable. Les hooks Clever Cloud
+(`CC_POST_BUILD_HOOK`, `CC_PRE_RUN_HOOK`) pointent vers les scripts versionnés
+`plateforme/scripts/post_build.sh` et `pre_run.sh` (qui exécute migrations,
+chargement des communes 2019, initialisation de l'admin et — hors `PROD` — les
+jeux d'essai). Pré-requis : `clever login`.
 
 Depuis `plateforme/` :
 

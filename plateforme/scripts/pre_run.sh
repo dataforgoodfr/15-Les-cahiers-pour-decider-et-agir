@@ -22,6 +22,7 @@ esac
 
 # 3. Commun à tous les environnements.
 uv run python manage.py migrate --noinput
+uv run python manage.py charger_communes       # no-op si déjà présent en base
 uv run python manage.py initialiser_admin      # no-op si DJANGO_SUPERUSER_USERNAME absent
 
 # 4. Spécifique à l'environnement.

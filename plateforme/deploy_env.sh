@@ -70,12 +70,3 @@ clever_ok clever domain add "$HOSTS" --alias "$ALIAS"
 
 # 6. Déploiement (fatal : un échec ici est une vraie erreur)
 clever deploy --alias "$ALIAS" --force --same-commit-policy rebuild
-
-# 7. Seed (idempotent, relançable à chaque déploiement)
-#    `clever ssh` nécessite une clé SSH enregistrée : clever ssh-keys add < clé.pub>
-clever ssh --alias "$ALIAS" --instance any --app-home --command "cd plateforme && uv run python manage.py charger_communes"
-# Seed des contributions (nécessite les sorties caviardées d'analyse/, hors repo) :
-#   clever ssh --alias "$ALIAS" --instance any --app-home --command "cd plateforme && uv run python manage.py charger_corpus"
-#   clever ssh --alias "$ALIAS" --instance any --app-home --command "cd plateforme && uv run python manage.py charger_contributions"
-#   clever ssh --alias "$ALIAS" --instance any --app-home --command "cd plateforme && uv run python manage.py charger_extraits"
-#   clever ssh --alias "$ALIAS" --instance any --app-home --command "cd plateforme && uv run python manage.py charger_chabin"
