@@ -11,6 +11,8 @@ repos:
       - id: check-merge-conflict
       - id: mixed-line-ending
       - id: check-added-large-files
+        # Archive consolidée du COG 2019 (~830 Ko, Licence Ouverte 2.0)
+        exclude: '^plateforme/territoires/data/territoires_2019\.json\.gz$'
       - id: detect-private-key
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.30.0
@@ -43,5 +45,6 @@ repos:
             docs/images/logo-[a-z-]+\.png |
             plateforme/cahiers/data/cahiers_chabin_extraits\.json |
             plateforme/cahiers/data/thematiques_mock\.csv |
-            plateforme/cahiers/data/idees_mock\.json
+            plateforme/cahiers/data/idees_mock\.json |
+            plateforme/territoires/data/territoires_2019\.json\.gz
           )$
