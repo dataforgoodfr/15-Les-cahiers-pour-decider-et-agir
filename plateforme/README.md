@@ -100,10 +100,11 @@ sur [Mattermost 15: Cahiers D&A Dev](https://mattermost.services.dataforgood.fr/
   Les thématiques (taxonomie à deux niveaux : thèmes principaux et sous-thèmes,
   voir [`docs/thematiques.md`](../docs/thematiques.md)) sont chargées de façon
   idempotente par `uv run python manage.py charger_thematiques` (qui s'appuie
-  sur `cahiers/chargement.py`). En `LOCAL` et `STAGING`, la commande charge par
-  défaut le jeu d'essai `cahiers/data/thematiques_mock.csv` ; en `PROD`,
-  `--fichier` est obligatoire. Par défaut, les descriptions déjà renseignées en
-  base sont préservées (utiliser `--ecraser-descriptions` pour les remplacer).
+  sur `cahiers/chargement.py`). Par défaut, la commande charge la taxonomie
+  officielle `cahiers/data/thematiques_v1.csv` dans tous les environnements
+  (`--fichier` permet de charger un autre CSV). Les descriptions déjà
+  renseignées en base sont préservées par défaut (utiliser
+  `--ecraser-descriptions` pour les remplacer).
   Dans Wagtail (`/admin/`), les thématiques sont exposées en Snippet
   (« Thématiques ») : les éditeurs disposant des permissions `view_thematique`
   et `change_thematique` peuvent y modifier la `description` publique sans

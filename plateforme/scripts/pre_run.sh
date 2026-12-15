@@ -29,11 +29,11 @@ uv run python manage.py initialiser_admin      # no-op si DJANGO_SUPERUSER_USERN
 case "$DJANGO_ENV" in
   LOCAL|STAGING)
     uv run python manage.py charger_chabin_extraits
-    uv run python manage.py charger_thematiques   # jeu d'essai mock (LOCAL/STAGING)
+    uv run python manage.py charger_thematiques   # taxonomie v1 (cahiers/data/thematiques_v1.csv)
     uv run python manage.py charger_idees         # jeu d'essai mock (LOCAL/STAGING)
     ;;
   PROD)
-    # Aucun jeu d'essai/mock en PROD. charger_thematiques --fichier <validé>
-    # reste lancé explicitement, hors hook.
+    # Aucun jeu d'essai/mock en PROD. charger_thematiques reste lancé
+    # explicitement, hors hook.
     ;;
 esac
