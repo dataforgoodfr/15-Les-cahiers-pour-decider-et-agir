@@ -178,7 +178,7 @@ data/
 !plateforme/cahiers/data/
 plateforme/cahiers/data/*
 !plateforme/cahiers/data/cahiers_chabin_extraits.json
-!plateforme/cahiers/data/thematiques_mock.csv
+!plateforme/cahiers/data/thematiques_v1.csv
 !plateforme/cahiers/data/idees_mock.json
 !plateforme/territoires/data/
 plateforme/territoires/data/*

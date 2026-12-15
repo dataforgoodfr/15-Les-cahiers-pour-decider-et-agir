@@ -82,5 +82,14 @@ La logique de chargement vit dans `plateforme/cahiers/chargement.py`
 - idempotente (clé = `slug`), exécutée en transaction atomique ;
 - **préserve par défaut** toute `description` déjà non vide en base afin de ne
   pas écraser le travail des éditeurs Wagtail (sauf `--ecraser-descriptions`) ;
-- charge le jeu d'essai `plateforme/cahiers/data/thematiques_mock.csv` par
-  défaut en `LOCAL` et `STAGING`, mais exige `--fichier` explicitement en `PROD`.
+- charge par défaut la taxonomie officielle `plateforme/cahiers/data/thematiques_v1.csv`
+  dans tous les environnements (`--fichier` permet d'indiquer un autre CSV).
+
+## 5. Versionnement du référentiel
+
+- **`thematiques_v1.csv` (15 décembre 2026) :** construit à partir de l'export
+  validé par l'équipe éditoriale (`thematiques_definitives_20261215.csv`, non
+  versionné dans le dépôt public). Contient 6 thèmes principaux et
+  64 sous-thèmes (70 entrées), avec nettoyage orthographique léger et
+  attribution des slugs courts uniques. Remplace le jeu d'essai initial
+  `thematiques_mock.csv`.

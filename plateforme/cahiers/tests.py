@@ -1230,15 +1230,15 @@ class ChargerIdeesTests(TestCase):
 
 
 class ChargerThematiquesTests(TestCase):
-    """Vérifie le chargement CSV, l'idempotence et les garde-fous de `charger_thematiques`."""
+    """Vérifie le chargement CSV, l'idempotence et les options de `charger_thematiques`."""
 
     def _ecrire_csv(self, dossier: str, contenu: str, nom: str = "thematiques.csv") -> Path:
         fichier = Path(dossier) / nom
         fichier.write_text(contenu, encoding="utf-8")
         return fichier
 
-    def test_chargement_mock_complet_et_idempotence(self):
-        for env in ("LOCAL", "STAGING"):
+    def test_chargement_v1_complet_et_idempotence(self):
+        for env in ("LOCAL", "STAGING", "PROD"):
             with self.subTest(env=env), override_settings(ENV=env):
                 Thematique.objects.sous_thematiques().delete()
                 Thematique.objects.themes().delete()
@@ -1246,19 +1246,27 @@ class ChargerThematiquesTests(TestCase):
                 call_command("charger_thematiques", stdout=sortie)
 
                 self.assertEqual(Thematique.objects.themes().count(), 6)
-                self.assertEqual(Thematique.objects.sous_thematiques().count(), 45)
-                self.assertEqual(Thematique.objects.count(), 51)
-                self.assertIn("51 créées, 0 mises à jour", sortie.getvalue())
+                self.assertEqual(Thematique.objects.sous_thematiques().count(), 64)
+                self.assertEqual(Thematique.objects.count(), 70)
+                self.assertIn("70 créées, 0 mises à jour", sortie.getvalue())
 
-                # Vérification d'un lien parent/enfant concret.
+                # Vérification de liens parent/enfant concrets de la v1.
                 ric = Thematique.objects.get(slug="ric")
                 self.assertEqual(ric.parent.slug, "democratie")
+                self.assertEqual(
+                    Thematique.objects.get(slug="relation-usager-administrations").parent.slug,
+                    "administration-services-publics",
+                )
+                self.assertEqual(
+                    Thematique.objects.get(slug="repartition-richesses").parent.slug,
+                    "economie-pouvoir-dachat",
+                )
 
                 # Relance idempotente.
                 sortie_2 = StringIO()
                 call_command("charger_thematiques", stdout=sortie_2)
-                self.assertEqual(Thematique.objects.count(), 51)
-                self.assertIn("0 créées, 51 mises à jour", sortie_2.getvalue())
+                self.assertEqual(Thematique.objects.count(), 70)
+                self.assertIn("0 créées, 70 mises à jour", sortie_2.getvalue())
 
     @override_settings(ENV="STAGING")
     def test_preservation_et_ecrasement_descriptions(self):
@@ -1309,15 +1317,13 @@ class ChargerThematiquesTests(TestCase):
         self.assertEqual(Thematique.objects.get(slug="beta").ordre, 1)
         self.assertEqual(Thematique.objects.get(slug="alpha").ordre, 2)
 
-    @override_settings(ENV="PROD")
-    def test_garde_fou_prod_exige_fichier_explicite(self):
-        with self.assertRaises(CommandError):
-            call_command("charger_thematiques", stdout=StringIO())
-
-        # Avec --fichier explicite, le chargement est autorisé en PROD.
-        csv_prod = "theme,sous_theme,slug,ordre,description\nDémocratie,,democratie,1,\n"
+    def test_option_fichier_explicite(self):
+        csv_personnalise = (
+            "theme,sous_theme,slug,ordre,description\n"
+            "Démocratie,,democratie,1,\n"
+        )
         with tempfile.TemporaryDirectory() as dossier:
-            fichier = self._ecrire_csv(dossier, csv_prod)
+            fichier = self._ecrire_csv(dossier, csv_personnalise)
             call_command("charger_thematiques", "--fichier", fichier, stdout=StringIO())
         self.assertEqual(Thematique.objects.count(), 1)
 

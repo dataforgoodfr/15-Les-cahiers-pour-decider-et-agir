@@ -1,0 +1,157 @@
+theme,sous_theme,slug,ordre,description
+Démocratie,,democratie,1,
+Démocratie,Révision du processus électoral,processus-electoral,1,"Règles d'élection des députés et sénateurs, maires, conseillers et présidents de régions ; durée des mandats, etc. (exemples de solutions : élection au suffrage universel des présidents de Région, diminuer le nombre de députés, revenir au septennat, diminuer les pouvoirs présidentiels…), limiter le nombre de candidats, supprimer le Sénat, limiter ou interdire le cumul des mandats, etc.
+
+Exclus : plus de proportionnelle, votes blancs et nuls."
+Démocratie,Prise en compte des votes blancs et nuls,votes-blancs-nuls,2,"Accorder un statut juridique et un réel impact électoral aux bulletins blancs et nuls. L'objectif est de reconnaître l'expression d'un refus de choisir parmi les candidats en lice et d'intégrer ce choix dans le calcul des résultats officiels.
+Annulation du scrutin en cas de majorité pour les blancs et nuls.
+Prise en compte de l'abstention."
+Démocratie,Élection du Parlement à la proportionnelle,proportionnelle,3,"Réforme du mode de scrutin législatif afin que la répartition des sièges reflète fidèlement le score de chaque formation politique. L'objectif est d'assurer une meilleure représentativité de la pluralité des opinions au sein de l'Assemblée."
+Démocratie,"Redonner du pouvoir aux collectivités locales (décentralisation)",decentralisation,4,"Démocratie locale et gouvernance / autonomie et pouvoir des communes.
+
+Exemples de solutions : déléguer aux échelons locaux plus de pouvoir dans les différents domaines régaliens : éducation, transport, économie voire police…
+
+Délégation, compétences et moyens à l'échelon local des collectivités."
+Démocratie,"Place, rôle et profils des élus et représentativité",role-profils-elus,5,"Devoir d'exemplarité (être irréprochables).
+Renforcer la lutte contre la corruption des élus, être beaucoup plus restrictifs dans le droit au lobbying, renforcer les contrôles et pouvoirs des Cours des Comptes nationale et régionales, sanctionner plus fortement les manquements aux déclarations de la HATVP, fin des avantages des élus à la fin de leur fonction, revoir la liste des postes pourvus directement par le chef de l'État et autres ministres pour les remplacer par des instances indépendantes ou démocratiques.
+Avoir des élus qui représentent le peuple."
+Démocratie,Place des citoyens et de leur parole,place-des-citoyens,6,"Volonté d'être consultés, écoutés, remis au cœur des décisions politiques, de valorisation de l'expérience acquise (Conseils de citoyens dont les avis pourraient faire l'objet d'une obligation de reprise dans un projet de loi…), participation citoyenne, démocratie participative, faire entendre la voix de chacun."
+Démocratie,Référendum d'initiative citoyenne (RIC),ric,7,"Centralise les contributions relatives aux outils permettant aux électeurs de déclencher un vote populaire à partir d'un seuil de signatures. Il couvre les mécanismes de démocratie directe pour proposer une loi, abroger un texte existant ou réviser la Constitution."
+Démocratie,Intégration européenne et mondiale (renforcer l'intégration et les liens avec les instances européennes et mondiales),integration-europeenne-renforcer,8,"Réforme du fonctionnement des institutions européennes (élections, représentativité, règles de décision), niveau d'intégration européenne (élargissement, nouveaux domaines de coopération), régulation des échanges commerciaux (droits de douane, qualité des produits, conditions de travail pour fabriquer les produits exportés, subventions étatiques, etc.), rôle et respect des institutions internationales (ONU, OMC, UNESCO, OMS, etc.)."
+Démocratie,Diminuer l'intégration et les liens avec les instances européennes et mondiales,integration-europeenne-diminuer,9,"(Vers plus d'autonomie, d'indépendance, etc.)
+Accords européens, mondiaux, ingérence."
+Démocratie,"Transformation du système politique et réforme des institutions (hors local, rôle des élus et place des citoyens)",reforme-institutions,10,"Organisation des délégations entre État, Régions, Départements, Communautés de communes et Communes.
+Limiter le nombre de ministres / secrétaires d'État / conseillers ministériels.
+Partis politiques et leur organisation.
+Principes fondamentaux de la République.
+Constitution et organisation de la vie politique, répartition des pouvoirs."
+Justice fiscale et fiscalité,,justice-fiscale,2,
+Justice fiscale et fiscalité,Répartition de l'effort fiscal entre particuliers,effort-fiscal-particuliers,1,"Exemples de solutions : diminuer la TVA sur les produits de première nécessité, rétablir une tranche d'imposition pour les revenus les plus élevés, supprimer la flat tax, plafonner les déductions d'impôt et appliquer un taux minimal d'imposition au-dessus d'un certain niveau de revenu, faire payer à tout citoyen un minimum d'impôt au besoin symbolique… meilleure répartition de l'impôt.
+>> Modalités de calcul de l'impôt et répartition de l'impôt.
+
+Ne pas inclure dedans :
+Rétablissement de l'Impôt sur la fortune (ISF),
+Mettre en place la taxe Zucman,
+Lutte contre la fraude fiscale."
+Justice fiscale et fiscalité,Héritage et transmission,heritage-transmission,2,"Taxe sur les héritages, patrimoine."
+Justice fiscale et fiscalité,Lutte contre la fraude fiscale,fraude-fiscale,3,"Exemples de solutions : augmenter le nombre de contrôleurs fiscaux, mettre fin aux négociations de redressement pour les particuliers et systématiser les poursuites pénales, stopper l'évasion fiscale des multinationales…"
+Justice fiscale et fiscalité,Révision des niches fiscales,niches-fiscales,4,"Exemples de solutions : supprimer toutes les niches fiscales dont l'efficacité n'est pas explicitement prouvée, diminuer le nombre de niches fiscales qui en pratique ne profitent qu'aux riches : loi Dutreil…"
+Justice fiscale et fiscalité,Répartition de l'effort fiscal entre entreprises,effort-fiscal-entreprises,5,"Exemples de solutions : taxer les super profits des grands groupes, adapter l'effort de contribution entre PME/PMI et les grandes entreprises, simplification des déclarations pour les PME / PMI…"
+Justice fiscale et fiscalité,Rétablissement de l'Impôt sur la fortune (ISF),isf,6,"Rassemble les contributions relatives au retour d'une imposition globale du patrimoine des ménages les plus aisés, incluant les actifs mobiliers et financiers en plus de l'immobilier."
+Justice fiscale et fiscalité,"Taxation financière, entre autres taxe Zucman",taxation-financiere,7,"Regroupe les propositions ciblant les flux financiers, la rente et les patrimoines exceptionnels, à l'instar d'un impôt plancher sur les très hauts patrimoines (taxe Zucman)."
+Administration et services publics,,administration-services-publics,3,
+Administration et services publics,"Fracture territoriale, services publics de proximité",fracture-territoriale,1,"Revendication d'une présence physique minimale de l'État et des services publics (maternités de proximité, tribunaux d'instance, petites gares/lignes TER, bureaux de poste, fermetures de classes d'école).
+Critiques de l'hypercentralisation parisienne ou métropolitaine.
+Égalité territoriale : accès aux services en fonction de la géographie (plus difficile dans les zones rurales isolées qu'à Paris).
+
+Différence ville/campagne, services publics de proximité."
+Administration et services publics,Fin des privatisations et des intérêts économiques au détriment des vies,fin-privatisations,2,"Opposition aux privatisations.
+Demandes de nationalisation ou de renationalisation (Autoroute, EDF, téléphone, énergie, infrastructures, etc.).
+Critique de la marchandisation des secteurs vitaux, dénonciation de la logique de rentabilité appliquée à la santé (tarification à l'activité, gestion managériale des hôpitaux, fermeture de lits pour raisons budgétaires) et au grand âge (critique des EHPAD privés lucratifs)."
+Administration et services publics,"Relation usager, dématérialisation et informations",relation-usager-administrations,3,"Contact entre le citoyen et les administrations : perte de contact humain (dématérialisation).
+Manque de clarté et complexité administrative, formulaires compliqués, processus des démarches peu expliqués, etc.
+
+Information et accueil des collectivités locales, lutte contre l'illectronisme (illettrisme numérique)."
+Administration et services publics,Qualité des services publics et renforcement du service public,renforcement-service-public,4,"Dégradation du service rendu, délais.
+Horaires d'ouverture inadaptés aux travailleurs (guichets ouverts uniquement sur les heures de bureau).
+Choix des dépenses publiques : arbitrages.
+
+État protecteur qui réinvestit massivement dans ses missions fondamentales, en augmentant les moyens matériels, financiers et humains des administrations au service de la population."
+Administration et services publics,Égalité des citoyens devant l'administration et à ses droits et justice sociale,egalite-acces-aux-droits,5,"Simplification et rationalisation des codes de loi.
+
+Garantir à tous les mêmes chances d'accès à ses droits // lutte contre le non-recours aux droits (sauf école / éducation / santé) : simplifier le parcours pour la demande et l'accès aux droits, faciliter."
+Administration et services publics,L'accès aux soins (santé = médecine) pour tous et de meilleure qualité,acces-aux-soins,6,"Interdire ou limiter drastiquement les dépassements d'honoraires des médecins, favoriser l'ouverture de dispensaires pour bénéficiaires de la CMU, besoins en médecins / déserts médicaux."
+Administration et services publics,Train de vie de l'État,train-de-vie-etat,7,"Interdire le cumul des retraites avec la retraite parlementaire, etc.
+Interdire les cumuls de mandats ou d'indemnisations.
+Réduire les salaires des ministres et hauts fonctionnaires.
+Fin des privilèges accordés aux anciens présidents et ministres.
+Dénonciation des travaux coûteux de l'Élysée ou des hautes instances de l'État."
+Administration et services publics,Rationaliser le fonctionnement des services publics et mille-feuille administratif,rationalisation-administrative,8,"Suppression d'échelons administratifs jugés redondants.
+Dénonciation du « trop grand nombre de fonctionnaires dans les bureaux » (hauts fonctionnaires, administratifs) opposé au « manque de fonctionnaires sur le terrain » (soignants, policiers, enseignants).
+Suppression des comités, agences de l'État, commissions consultatives ou observatoires perçus comme des « coquilles vides » ou des gaspillages de fonds publics.
+Réduction de la paperasse et des blocages réglementaires imposés aux professionnels (artisans, agriculteurs, indépendants).
+Coût des services publics de l'État ou des collectivités locales.
+Rationalisation entre différents échelons administratifs, efficacité des moyens engagés versus résultats obtenus, recommandations « coercitives » de la Cour des Comptes (nationale et régionales)."
+Administration et services publics,"École, égalité d'accès pour tous les enfants quel que soit le milieu social / enseignement / éducation / Jeunesse",ecole-education,9,"Égalité des chances à l'école et formations en général / mixité scolaire.
+Conditions d'apprentissage : baisse des effectifs par classe, réfection des bâtiments scolaires, remplacement rapide des enseignants absents."
+Administration et services publics,"Justice (à améliorer, plus de moyens)",justice-moyens,10,"Moyens et fonctionnement : manque de juges, de greffiers et de personnel de justice, lenteur des procédures."
+Administration et services publics,Justice à deux vitesses,justice-deux-vitesses,11,"Sentiment d'une justice à deux vitesses : dénonciation d'une justice jugée complaisante ou laxiste envers les puissants, les élites politiques et les fraudeurs fiscaux, comparée à une sévérité excessive envers les petits délits ou les manifestants Gilets jaunes."
+Administration et services publics,"Transports en commun (sauf prix), mobilité en ruralité et banlieue",transports-en-commun-ruralite,12,"Train, fermeture de lignes, enclavement dans la ruralité / campagne, mise à disposition de navettes, transports en commun à faciliter / améliorer.
+RER."
+Administration et services publics,Sécurité et tranquillité publique,securite-tranquillite-publique,13,"Protection des personnes, des biens et maintien du calme dans l'espace public.
+Signalements ou craintes liés à la délinquance et aux incivilités ainsi qu'un sentiment d'insécurité.
+Demandes de renforcement des effectifs de police."
+Administration et services publics,Exemplarité des forces de l'ordre,exemplarite-forces-ordre,14,"Doléance ciblant le comportement, les méthodes d'intervention, la doctrine de maintien de l'ordre.
+Dénonciations des violences policières, de l'usage jugé disproportionné de la force et des blessures.
+Revendications relatives au matériel de maintien de l'ordre (interdiction ou encadrement strict des LBD 40/Flash-Ball, gaz lacrymogènes, grenades de désencerclement).
+Demandes d'identification claire et de transparence (port obligatoire et visible du numéro RIO/matricule, caméras-piétons).
+Exigences d'exemplarité, de sanctions réelles en cas de bavures, de contrôle indépendant (réforme ou remise en cause de l'IGPN) et d'amélioration de la formation déontologique des agents."
+Habitabilité et transitions environnementales,,transitions-environnementales,4,
+Habitabilité et transitions environnementales,"Transition énergétique, énergie",transition-energetique,1,"Mix énergétique (part de l'électricité versus énergies fossiles, part des renouvelables).
+Quotas ; émissions de gaz à effet de serre, énergie bas carbone.
+
+Prix du carburant."
+Habitabilité et transitions environnementales,Mobilité décarbonée (moins polluante) ; place de la voiture (à diminuer),mobilite-decarbonee,2,"Incitation aux transports peu carbonés (ferroutage, vélo, train versus avion, taxe sur les carburants maritimes, etc.) ; voiture et mobilités douces, voiture électrique, place de la voiture (plutôt moins, privilégier les mobilités douces, donner plus de place aux piétons et vélos).
+
+Réduction drastique des voitures en centre-ville avec aménagements de parkings gratuits extérieurs (gares ferroviaires ou routières, terminus tram) et renforcement en cohérence des transports publics."
+Habitabilité et transitions environnementales,"Responsabilité et soutien à la transition écologique (taxe, levier financement)",responsabilite-transition-ecologique,3,"Pollueur-payeur, responsabilité des entreprises, taxes pour financer la transition, responsabilité de l'État, poids de la transition sur les plus pauvres, contribution des riches, soutenir les agriculteurs en transition, favoriser les entreprises en transition.
+
+Répartition des efforts entre villes et campagnes ou classes sociales.
+
+Responsabilité d'assurer un avenir à nos enfants, transmettre une terre en bonne santé, prendre nos responsabilités, colibri, faire sa part, agir."
+Habitabilité et transitions environnementales,Urbanisme et aménagement du territoire // espaces communs & dynamique de territoire,urbanisme-amenagement,4,"Rénovation versus neuf, normes de régulation thermique / isolation bâtiment.
+
+Densification des villes petites et moyennes et incitations pour les petits commerces en ville, limiter fortement les « zones commerciales » (neutralité artificialisation des sols), stopper le développement du réseau routier."
+Habitabilité et transitions environnementales,"Transition écologique => Prendre soin de notre santé (humaine) : alimentation, eau, air, agriculture bio (hors médecin et accès aux soins)",sante-environnement-alimentation,5,"Qualité de l'eau (répartition des usages, PFAS, pesticides, pollution des sites industriels, gestion des eaux usées), qualité de l'air (émission de particules fines, pollution des sites industriels), qualité de l'alimentation (soutien à l'agriculture biologique, réglementation renforcée sur produits transformés et favorisant l'obésité, etc.), donner plus de subventions aux petits paysans et au bio versus grands céréaliers pollueurs, agriculture bio."
+Habitabilité et transitions environnementales,"Transition écologique ==> Prendre soin de l'environnement et biodiversité : nature, animaux, végétaux / du vivant",environnement-biodiversite,6,"Préservation de la biodiversité (continuité des habitats, chasse, pesticides), violence animale (abattoirs, tests sur les animaux, vegan, cuir), préserver les forêts, favoriser les espaces verts, végétaliser, préserver, restaurer, régénérer les ressources (gestion des ressources, espaces naturels)."
+Habitabilité et transitions environnementales,Lutte contre le système capitaliste et extractif,lutte-systeme-capitaliste,7,"Changer le système / modèle économique.
+Limiter le modèle extractif (extraction de ressources).
+Arrêter de privilégier le profit au lieu de l'humain.
+Profit, capital.
+Destruction de la planète et des gens.
+Rapports entre les pays : « colonialisme ».
+Prédateur / dimension prédatrice au niveau international.
+Domination / concurrence.
+Marchandisation, ubérisation, datacenters, etc."
+Habitabilité et transitions environnementales,Soutenir l'économie locale,economie-locale,8,"Économie locale / soutien aux petites entreprises, circuit direct, création d'emplois locaux."
+Habitabilité et transitions environnementales,Vers une nouvelle économie,nouvelle-economie,9,"Modèle économique aligné avec la COP, développement durable, économie régénérative, économie circulaire, économie sociale et solidaire (ESS), recyclage, gestion des déchets, coopération (et non plus concurrence), triple comptabilité, RSE.
+Croissance soutenable, soutenabilité, résilience, robustesse.
+Développement d'une économie locale et bas carbone.
+Privilégier le local et les petits producteurs."
+Économie et pouvoir d'achat,,economie-pouvoir-dachat,5,
+Économie et pouvoir d'achat,Logement,logement,1,"Encadrement des loyers, volume et répartition des logements sociaux, insalubrité."
+Économie et pouvoir d'achat,Salaires et retraites (augmentation salaires / plutôt dans le « camp » salariés),salaires-retraites,2,"Augmentation du SMIC, actualisation des minima de branches, âge de départ et années de cotisation pour la retraite à taux plein, augmentation du minimum contributif retraite, suppression de la déduction automatique pour frais professionnels du calcul de la retraite, plafonnement des revenus, suppression de la CSG sur les retraites, plafonner les salaires des grands patrons, etc."
+Économie et pouvoir d'achat,Charges sociales (côté des patrons),charges-sociales,3,"Diminuer les charges patronales, arrêter de taxer les entreprises, compétitivité des entreprises."
+Économie et pouvoir d'achat,"Emploi, conditions de travail",emploi-conditions-travail,4,"Part et réglementation des CDD dans les emplois proposés, utilisation structurelle / intensive des stages et contrats en alternance, journées à « trous », temps partiel imposé, renforcement des obligations d'emploi des jeunes et seniors, délocalisation."
+Économie et pouvoir d'achat,Prix : mobilité & transports en commun,prix-mobilite,5,"Prix du carburant, prix des transports en commun."
+Économie et pouvoir d'achat,"Écart de rémunération et salariat vs actionnariat",repartition-richesses,6,"Salaire des patrons, dividendes.
+Rémunération du travail vs rémunération du capital.
+Valeur pour la société des tâches faites, fonctions essentielles à mieux rémunérer par rapport aux emplois qui n'apportent pas de valeur sociale ou sociétale.
+Répartition des bénéfices (part consacrée aux augmentations salariales versus dividendes).
+Redistribution des richesses."
+Économie et pouvoir d'achat,"Aides sociales (renforcer, mieux aider)",aides-sociales-renforcer,7,"Aides sociales : renforcement de l'accompagnement humain à l'aide sociale, permettre de vivre décemment, SDF, sans-abri, associations et tissu associatif qui soutiennent les gens, etc.
+==> Hors sécurité sociale, protection sociale, réforme de la protection sociale."
+Économie et pouvoir d'achat,Sécurité sociale,securite-sociale,8,"Sécurité sociale (SECU) - acquis social du Conseil national de la Résistance (CNR) / protection sociale, réforme de la protection sociale."
+Économie et pouvoir d'achat,"Diminution des aides sociales (diminuer, rationaliser)",aides-sociales-diminuer,9,"Aides sociales : simplification et globalisation des aides, lutte contre la fraude, trop d'aides, assistanat, contrôle de réelle recherche d'emploi des chômeurs, utilisation abusive des ruptures conventionnelles."
+Économie et pouvoir d'achat,Augmentation du coût de la vie,cout-de-la-vie,10,"Coût des denrées alimentaires : imposition de prix maximum pour les produits de première nécessité ; difficulté à se nourrir, inflation.
+
+Hors : prix du carburant et transports en commun."
+Économie et pouvoir d'achat,Sécurité sociale alimentaire,securite-sociale-alimentaire,11,"Rassemble les propositions visant à garantir un droit universel d'accès à une alimentation saine et durable, sur le modèle de l'assurance maladie. Ce thème aborde les pistes de financement solidaire (cotisations, budget dédié), l'aide directe aux ménages pour lutter contre la précarité."
+Faire société,,faire-societe,6,
+Faire société,"Vivre ensemble, solidarité, liens",vivre-ensemble,1,"Faciliter la mixité sociale, relations intergénérationnelles, encourager la création de lieux conviviaux partagés, prendre le temps de vivre ensemble, remettre de l'humanité, cohésion sociale, besoin de refaire du lien, espaces et temps de partage, envie de partager, de rencontrer, discuter, retour à l'humain et aux valeurs sociétales (liberté, égalité, fraternité).
+
+=> Hors liens avec les aînés."
+Faire société,Place des aînés dans la société,place-des-aines,2,"Transmission des aînés (savoir / compétences), isolement des personnes âgées, situation des seniors qui restent chez eux, vivre dans la société en tant qu'aîné, dès que des seniors parlent de leur situation spécifique, la façon dont les aînés parlent de la société.
+
+Hors : service public ; EHPAD ; santé ; retraite ; pouvoir d'achat."
+Faire société,Mode de vie ; cadre de vie,mode-de-vie,3,"Partage d'expérience du quotidien, de la routine, de l'environnement, des habitudes (qui ne rentrent pas dans d'autres catégories)."
+Faire société,Voiture : soutien / faciliter les déplacements en voiture,soutien-voiture,4,"Repasser les routes à 90 km/h (vs le 80 km/h qui dérange), remettre des places de parking, place de la voiture qui reste indispensable, arrêter la guerre contre la voiture."
+Faire société,Égalité hommes / femmes,egalite-hommes-femmes,5,"Lutte contre les violences sexuelles et sexistes, égalité femmes-hommes, égalité salariale, violences conjugales, paiement des pensions alimentaires."
+Faire société,Fin de vie,fin-de-vie,6,"Assistance à domicile, soins palliatifs, aide à mourir, etc."
+Faire société,Accueil et intégration des migrants (améliorer / aider),migrants-accueil-integration,7,"Règles d'accueil, conditions et délais d'examen des demandes, conditions d'hébergement dans l'attente de la décision administrative, aide à l'intégration (langue, logement, aide financière, santé, emploi), aides sociales et accès aux soins (AME)."
+Faire société,Accueil et intégration des migrants (réduire / chasser),migrants-reduire,8,"Trop de migrants, fermer les frontières, cause des problèmes sociétaux, gestion de l'immigration illégale (sanction employeurs, conditions de régularisation, efficacité des OQTF, etc.)."
+Faire société,"Émotion positive, avenir et espoir",emotion-positive-avenir,9,"Espoir, attente, envie, retrouver du sens, de l'intérêt, capable de surmonter les défis, amour, bonheur, partage d'expériences positives, valorisation, remerciement, espoir d'être écouté, d'être utile, entendu, énergie, envie d'agir, engagement."
+Faire société,"Émotion négative, avenir et peur",emotion-negative-avenir,10,"Peur de l'avenir, de l'autre, des conflits, perte d'espoir, crainte, lassitude, désespoir, effondrement, guerre civile qui se profile, haine, désemparé, sentiment de ne pas exister."
+Faire société,"Médias et information : renforcer l'objectivité et l'indépendance des médias, etc.",medias-information,11,"Droit à une information de qualité, neutralité des médias, contrôle des chaînes diffamatoires, fake news, médias indépendants."
+Faire société,LGBTQ+ (sentiment négatif),lgbtq-negatif,12,
+Faire société,LGBTQ+ (sentiment positif : faciliter / aider / reconnaître),lgbtq-positif,13,"Mariage pour tous, PMA, famille homoparentale."

@@ -1,19 +1,18 @@
 """Charge la taxonomie de thématiques (thèmes et sous-thèmes) depuis un CSV.
 
-En `LOCAL` et `STAGING`, charge par défaut le jeu d'essai
-`cahiers/data/thematiques_mock.csv`. En `PROD`, l'option `--fichier` est
-obligatoire afin d'éviter de charger par erreur le fichier mock.
+Charge par défaut la taxonomie officielle `cahiers/data/thematiques_v1.csv`
+dans tous les environnements (`LOCAL`, `STAGING`, `PROD`). L'option `--fichier`
+permet de charger un autre fichier CSV si nécessaire.
 """
 
 from pathlib import Path
 
-from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.management.base import BaseCommand, CommandError
 from django.db import IntegrityError
 
 from cahiers.chargement import (
-    FICHIER_THEMATIQUES_MOCK,
+    FICHIER_THEMATIQUES_DEFAUT,
     ErreurChargement,
     charger_thematiques,
 )
@@ -26,11 +25,10 @@ class Command(BaseCommand):
         parser.add_argument(
             "--fichier",
             type=Path,
-            default=None,
+            default=FICHIER_THEMATIQUES_DEFAUT,
             help=(
                 "Chemin du fichier CSV des thématiques "
-                "(obligatoire en PROD ; défaut en LOCAL/STAGING : "
-                "cahiers/data/thematiques_mock.csv)."
+                "(défaut : cahiers/data/thematiques_v1.csv)."
             ),
         )
         parser.add_argument(
@@ -42,15 +40,7 @@ class Command(BaseCommand):
             ),
         )
 
-    def handle(self, *args, fichier: Path | None, ecraser_descriptions: bool, **options):
-        if fichier is None:
-            if settings.ENV == "PROD":
-                raise CommandError(
-                    "En environnement PROD, l'option --fichier est obligatoire "
-                    "(le fichier mock n'est pas chargé par défaut)."
-                )
-            fichier = FICHIER_THEMATIQUES_MOCK
-
+    def handle(self, *args, fichier: Path, ecraser_descriptions: bool, **options):
         try:
             resultat = charger_thematiques(
                 fichier,

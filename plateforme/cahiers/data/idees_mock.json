@@ -33,7 +33,7 @@
       "rang": 4,
       "clef": 1,
       "texte": "Trop d'écarts dans les salaires ; chacun doit pouvoir vivre décemment de son travail. Qu’est ce qui justifie des salaires aussi importants pour les hauts fonctionnaires alors que d'autres ne peuvent plus vivre ? Ces différences sociales et salariales justifient la colère.",
-      "sous_theme": "ecart-remuneration-capital-travail",
+      "sous_theme": "repartition-richesses",
       "type_idee": "temoignage",
       "pret_a_lemploi": true
     },
@@ -69,7 +69,7 @@
       "rang": 6,
       "clef": 1,
       "texte": "Retour sur la loi NOTRe et restitution des compétences aux communes sur les sujets d'intérêt général (économie, commerces, urbanisme) ; retour aux anciennes régions pour améliorer le dialogue altéré pour des raisons de manque de proximité. « On ne gère bien que de près !!! ».",
-      "sous_theme": "delegations-collectivites",
+      "sous_theme": "decentralisation",
       "type_idee": "solution",
       "pret_a_lemploi": true
     },
@@ -78,7 +78,7 @@
       "rang": 6,
       "clef": 2,
       "texte": "Amélioration de la mobilité dans les zones rurales ou périurbaines (transports publics, covoiturage, remise en état des lignes de transports ferroviaires et routiers).",
-      "sous_theme": "mobilite",
+      "sous_theme": "transports-en-commun-ruralite",
       "type_idee": "solution",
       "pret_a_lemploi": true
     },
@@ -87,7 +87,7 @@
       "rang": 6,
       "clef": 3,
       "texte": "Inventer une écologie constructive et non punitive. Faire payer les pollueurs et non les citoyens dont l'immense majorité souhaite le sauvetage de la planète.",
-      "sous_theme": "transition-ecologique",
+      "sous_theme": "responsabilite-transition-ecologique",
       "type_idee": "solution",
       "pret_a_lemploi": true
     },
@@ -186,7 +186,7 @@
       "rang": 1,
       "clef": 4,
       "texte": "Éviter que la « dématérialisation totale » soit un facteur d'exclusion en mettant en place partout sur le territoire des espaces d'accompagnement numérique permettant aux personnes n'utilisant pas ou ne maîtrisant pas les outils et procédures numériques (il y aura toujours environ 20 % de la population dans ce cas) d'être aidées dans l'accomplissement de leurs démarches.",
-      "sous_theme": "relation-usager-services-publics",
+      "sous_theme": "relation-usager-administrations",
       "type_idee": "solution",
       "pret_a_lemploi": true
     },
@@ -204,7 +204,7 @@
       "rang": 2,
       "clef": 1,
       "texte": "Parce que j'ai gagné en 2017 plus (1000 €, 100 € / mois) qu'en 2016 (sur une année), l'État baisse l'AAH de mon concubin de 80 € par mois sur 2019 ; certes ce n'est pas énorme mais du coup notre pouvoir d'achat n'augmente jamais, il baisse même de 20 € par mois en 2019. Le fait est que si je gagne plus ne change en rien l'état d'handicap de mon concubin. Travailler plus, pourquoi !!!!",
-      "sous_theme": "aides-sociales",
+      "sous_theme": "aides-sociales-renforcer",
       "type_idee": "temoignage",
       "pret_a_lemploi": true
     },
@@ -249,7 +249,7 @@
       "rang": 3,
       "clef": 1,
       "texte": "Retraités, notre pouvoir d'achat diminue de plus en plus. Maintenant nous devons choisir entre s'acheter un steak ou aller chez le médecin.",
-      "sous_theme": "cout-denrees-alimentaires",
+      "sous_theme": "cout-de-la-vie",
       "type_idee": "temoignage",
       "pret_a_lemploi": true
     },
@@ -276,7 +276,7 @@
       "rang": 4,
       "clef": 2,
       "texte": "Que les recommandations de la Cour des comptes soient prises en compte chaque année dans l'action gouvernementale.",
-      "sous_theme": "cout-services-publics",
+      "sous_theme": "rationalisation-administrative",
       "type_idee": "solution",
       "pret_a_lemploi": true
     },
@@ -285,7 +285,7 @@
       "rang": 9,
       "clef": 1,
       "texte": "Il s'agit de créer un droit d'appel pour les victimes en cas de relaxe ou d'acquittement du mis en cause devant le tribunal correctionnel, la cour d'assises et le futur tribunal criminel départemental.",
-      "sous_theme": "justice",
+      "sous_theme": "justice-moyens",
       "type_idee": "solution",
       "pret_a_lemploi": true
     },
@@ -294,7 +294,7 @@
       "rang": 9,
       "clef": 2,
       "texte": "Pour la suppression des réductions de peine automatiques.",
-      "sous_theme": "justice",
+      "sous_theme": "justice-moyens",
       "type_idee": "solution",
       "pret_a_lemploi": false
     },
@@ -303,7 +303,7 @@
       "rang": 10,
       "clef": 1,
       "texte": "Il faut choisir la décroissance, et non l’augmentation du PIB néfaste à la terre, destruction des matières premières, travail des enfants pour les terres rares pour nos smartphones.",
-      "sous_theme": "modele-economique",
+      "sous_theme": "lutte-systeme-capitaliste",
       "type_idee": "solution",
       "pret_a_lemploi": true
     },
@@ -312,7 +312,7 @@
       "rang": 10,
       "clef": 2,
       "texte": "Manger : la TVA n’a pas été supprimée pour les produits de première nécessité, pourtant cela a été demandé en 2005. Avec l'euro, la nourriture coûte plus cher.",
-      "sous_theme": "cout-denrees-alimentaires",
+      "sous_theme": "cout-de-la-vie",
       "type_idee": "temoignage",
       "pret_a_lemploi": true
     },
@@ -330,7 +330,7 @@
       "rang": 10,
       "clef": 4,
       "texte": "Aider au développement d’entreprises où l'homme est au cœur et non le profit, où l’homme passe avant le profit.",
-      "sous_theme": "modele-economique",
+      "sous_theme": "nouvelle-economie",
       "type_idee": "",
       "pret_a_lemploi": false
     },
@@ -375,7 +375,7 @@
       "rang": 9,
       "clef": 2,
       "texte": "Internet et el grand âge. Lorsque l’on n’est pas \"connecté\", les jours à venir vont être compliqués. D’ici quelques jours, nous allons devoir faire notre déclaration d’impôts – en ligne – Qui va nous aider ?",
-      "sous_theme": "relation-usager-services-publics",
+      "sous_theme": "relation-usager-administrations",
       "type_idee": "temoignage",
       "pret_a_lemploi": true
     },
@@ -384,7 +384,7 @@
       "rang": 4,
       "clef": 1,
       "texte": "Équité dans les salaires de toutes les gammes de salariat en ramenant les différences de 1 à 8 comme il y a un « certain » temps...",
-      "sous_theme": "ecart-remuneration-capital-travail",
+      "sous_theme": "repartition-richesses",
       "type_idee": "solution",
       "pret_a_lemploi": true
     },
@@ -438,7 +438,7 @@
       "rang": 1,
       "clef": 2,
       "texte": "Limiter versements aux actionnaires et mieux répartir richesse d'entreprise.",
-      "sous_theme": "ecart-remuneration-capital-travail",
+      "sous_theme": "repartition-richesses",
       "type_idee": "solution",
       "pret_a_lemploi": true
     },
@@ -465,7 +465,7 @@
       "rang": 2,
       "clef": 2,
       "texte": "Est-il normal que nos agriculteurs ou producteurs vendent à perte leurs produits ? Et ne puissent vivre de leur labeur ?",
-      "sous_theme": "modele-agricole-alimentation",
+      "sous_theme": "economie-locale",
       "type_idee": "temoignage",
       "pret_a_lemploi": true
     },
@@ -510,7 +510,7 @@
       "rang": 5,
       "clef": 3,
       "texte": "La ratification par la France d’accords de libre-échange, façonnés par et au profit des multinationales, menace les consommateurs, l’emploi, la santé, la juste, l’environnement et le climat.",
-      "sous_theme": "integration-europeenne-mondiale",
+      "sous_theme": "integration-europeenne-diminuer",
       "type_idee": "temoignage",
       "pret_a_lemploi": true
     },
@@ -528,7 +528,7 @@
       "rang": 5,
       "clef": 5,
       "texte": "L’administration fiscale connaît en temps réel les rémunérations de chacun. Elle peut donc calculer instantanément le montant de la prime d’activité, qui serait ainsi versée de façon automatique.",
-      "sous_theme": "aides-sociales",
+      "sous_theme": "aides-sociales-renforcer",
       "type_idee": "solution",
       "pret_a_lemploi": true
     },
@@ -537,7 +537,7 @@
       "rang": 6,
       "clef": 1,
       "texte": "Dépendante de ma famille, pour mes déplacements, notamment médicaux car aucune autre possibilité.",
-      "sous_theme": "mobilite",
+      "sous_theme": "transports-en-commun-ruralite",
       "type_idee": "temoignage",
       "pret_a_lemploi": true
     },
@@ -582,7 +582,7 @@
       "rang": 1,
       "clef": 3,
       "texte": "Harmoniser la fiscalité au niveau européen.",
-      "sous_theme": "integration-europeenne-mondiale",
+      "sous_theme": "integration-europeenne-renforcer",
       "type_idee": "solution",
       "pret_a_lemploi": true
     },
@@ -609,7 +609,7 @@
       "rang": 2,
       "clef": 2,
       "texte": "Fermons des aéroports qui ne satisfont que l'égo de quelques maires ou députés... et rendons ces surfaces à l'agriculture. Cela évitera des pratiques intensives et des consommations de produits chimiques hautement nocifs.",
-      "sous_theme": "modele-agricole-alimentation",
+      "sous_theme": "sante-environnement-alimentation",
       "type_idee": "solution",
       "pret_a_lemploi": true
     },
@@ -627,7 +627,7 @@
       "rang": 3,
       "clef": 2,
       "texte": "Côté transports, l'avion low cost est moins cher que le train pour se rendre dans des villes françaises, BORDEAUX-LYON par exemple. Les compagnies à bas coûts devraient être plus taxées et le coût d'un trajet en train moins cher.",
-      "sous_theme": "mobilite",
+      "sous_theme": "mobilite-decarbonee",
       "type_idee": "solution",
       "pret_a_lemploi": true
     },
@@ -645,7 +645,7 @@
       "rang": 4,
       "clef": 2,
       "texte": "Favoriser une agriculture raisonnée et non au développement des fermes usines.",
-      "sous_theme": "modele-agricole-alimentation",
+      "sous_theme": "sante-environnement-alimentation",
       "type_idee": "solution",
       "pret_a_lemploi": true
     },
@@ -663,7 +663,7 @@
       "rang": 6,
       "clef": 1,
       "texte": "Aider les agriculteurs et viticulteurs à sortir des pesticides.",
-      "sous_theme": "soin-du-vivant-biodiversite",
+      "sous_theme": "sante-environnement-alimentation",
       "type_idee": "solution",
       "pret_a_lemploi": true
     },
@@ -681,7 +681,7 @@
       "rang": 6,
       "clef": 3,
       "texte": "Plus de poisons pour nos enfants : perturbateurs endocriniens ou autres…",
-      "sous_theme": "soin-du-vivant-biodiversite",
+      "sous_theme": "sante-environnement-alimentation",
       "type_idee": "temoignage",
       "pret_a_lemploi": true
     },
@@ -690,7 +690,7 @@
       "rang": 3,
       "clef": 1,
       "texte": "Égalité de tous devant la loi (pas plus de \"non-lieux\" pour les hommes politiques que pour le peuple).",
-      "sous_theme": "justice",
+      "sous_theme": "justice-deux-vitesses",
       "type_idee": "solution",
       "pret_a_lemploi": true
     },
@@ -780,7 +780,7 @@
       "rang": 4,
       "clef": 1,
       "texte": "Nous souhaiterions également que les services communaux et les services fiscaux s’entendent pour rendre accessibles au public le calcul des impôts locaux, leurs montants, les raisons d’éventuelles exemptions, augmentations ou diminutions.",
-      "sous_theme": "cout-services-publics",
+      "sous_theme": "relation-usager-administrations",
       "type_idee": "solution",
       "pret_a_lemploi": true
     },
@@ -789,7 +789,7 @@
       "rang": 5,
       "clef": 1,
       "texte": "Il faut généraliser la participation aux bénéfices dans les entreprises, et l'augmenter pour qu'elle soit suffisamment motivante pour les employés",
-      "sous_theme": "ecart-remuneration-capital-travail",
+      "sous_theme": "repartition-richesses",
       "type_idee": "solution",
       "pret_a_lemploi": true
     },
@@ -798,7 +798,7 @@
       "rang": 5,
       "clef": 2,
       "texte": "Si la PMA doit être utilisée pour convenances personnelles (célibataire ou couple homosexuel féminin), ce n'est plus un acte médical et ne doit pas être remboursée par la Sécurité sociale.",
-      "sous_theme": "lgbtq",
+      "sous_theme": "lgbtq-negatif",
       "type_idee": "solution",
       "pret_a_lemploi": false
     },
@@ -807,7 +807,7 @@
       "rang": 5,
       "clef": 3,
       "texte": "Nous demandons au gouvernement d'inciter les immigrés et leurs descendants français bien intégrés et devenus républicains de convaincre leurs compatriotes qui veulent vivre en France à devenir français, et à épouser les lois et coutumes françaises.",
-      "sous_theme": "accueil-integration-migrants",
+      "sous_theme": "migrants-accueil-integration",
       "type_idee": "solution",
       "pret_a_lemploi": true
     },
@@ -834,7 +834,7 @@
       "rang": 3,
       "clef": 1,
       "texte": "Minimum signifie qu'en dessous de cette somme il est inconcevable de vivre, alors où j'en suis avec 700 €/mois de retraite ? Passé aux oubliettes ? Bien sur que non, puisque l'État pense que j'ai trop d'argent, alors on m'a supprimé l'allocation logement de 120 € sous prétexte que j'avais trop de revenus.",
-      "sous_theme": "aides-sociales",
+      "sous_theme": "aides-sociales-renforcer",
       "type_idee": "temoignage",
       "pret_a_lemploi": true
     },

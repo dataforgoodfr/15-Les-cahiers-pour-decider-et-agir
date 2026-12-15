@@ -16,8 +16,8 @@ from django.db import transaction
 
 from cahiers.models import Contribution, Idee, Run, Thematique
 
-FICHIER_THEMATIQUES_MOCK = (
-    settings.BASE_DIR / "cahiers" / "data" / "thematiques_mock.csv"
+FICHIER_THEMATIQUES_DEFAUT = (
+    settings.BASE_DIR / "cahiers" / "data" / "thematiques_v1.csv"
 )
 FICHIER_IDEES_MOCK = (
     settings.BASE_DIR / "cahiers" / "data" / "idees_mock.json"
