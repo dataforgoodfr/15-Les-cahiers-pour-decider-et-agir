@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags %}
+{% block content %}
+  <article class="editorial-page">
+    <header class="hero">
+      <h1 class="hero__title">{{ page.title }}</h1>
+    </header>
+
+    <div class="editorial-page__content">
+      {{ page.body|richtext }}
+    </div>
+  </article>
+{% endblock %}

@@ -33,6 +33,7 @@
 
   /* Espacements et mise en page */
   --gutter: 20px;
+  --gutter-xl: 180px;
   --page-max: 1440px;
   --section-y: 120px;
   --radius-sm: 4px;
@@ -775,6 +776,17 @@ a {
   opacity: 1;
 }
 
+/* --- Page Editorial ---------------------------------------------------- */
+
+.editorial-page__content {
+  padding-top: 60px;
+  padding-inline: var(--gutter-xl);
+}
+
+.editorial-page .hero {
+  border-bottom: 1px dashed var(--c-line);
+  padding-bottom: 60px;
+}
 /* --- Carte témoignage (section sombre) ---------------------------------- */
 
 .testimony-card {
