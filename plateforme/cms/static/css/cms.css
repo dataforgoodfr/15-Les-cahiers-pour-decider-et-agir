@@ -30,9 +30,11 @@
   --fs-2xl: 2.25rem;    /* 36 px : titres de section */
   --fs-3xl: 2.75rem;    /* 44 px : titres des parcours */
   --fs-hero: 2.875rem;  /* 46 px : titre principal */
+  --fs-menu: 3.125rem; /* 50px : titre des pages dans le menu */
 
   /* Espacements et mise en page */
   --gutter: 20px;
+  --gutter-xl: 180px;
   --page-max: 1440px;
   --section-y: 120px;
   --radius-sm: 4px;
@@ -255,8 +257,105 @@ a {
   text-underline-offset: 4px;
 }
 
-.site-header__menu {
+/* --- Menu de navigation ------------------------------------------------- */
+
+.site-menu__panel {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+  background: var(--c-white);
+  text-align: center;
+}
+
+.site-menu__column,
+.site-menu__logo {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-menu__column--main {
+  justify-content: space-around;
+  width: 100%;
+  font-size: var(--fs-menu);
+}
+
+.site-menu__column--main > a:first-child {
+  border-top: 0;
+}
+
+.site-menu__column--main a {
+  display: flex;
+  border : 1px solid black;
+  border-bottom: 0;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.site-menu__column--side {
+  width: 50%;
+  font-size: 1.125rem;
+}
+
+.site-menu__logo {
+  align-items: flex-start;
+  justify-content: end;
+  margin-bottom: var(--gutter);
+}
+
+.site-menu__group {
+  display: flex;
+  height: 40%;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-around;
+  border-top: 1px dashed var(--c-line);
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.site-menu__panel a {
+  text-decoration: none;
+}
+
+.site-menu {
+  position: relative;
   justify-self: end;
+}
+
+.site-menu[open] > .site-menu__toggle {
+  position: relative;
+  z-index: 2;
+  background: black;
+  color: white;
+}
+
+.site-menu__icon--close,
+.site-menu__label--close {
+  display: none;
+}
+
+.site-menu[open] .site-menu__icon--open,
+.site-menu[open] .site-menu__label--open {
+  display: none;
+}
+
+.site-menu[open] .site-menu__icon--close,
+.site-menu[open] .site-menu__label--close {
+  display: inline;
+}
+
+.site-menu__toggle {
+  justify-self: end;
+  list-style: none;
+}
+
+.site-menu__toggle::-webkit-details-marker {
+  display: none;
 }
 
 /* --- Pied de page ------------------------------------------------------- */
@@ -775,6 +874,17 @@ a {
   opacity: 1;
 }
 
+/* --- Page Editorial ---------------------------------------------------- */
+
+.editorial-page__content {
+  padding-top: 60px;
+  padding-inline: var(--gutter-xl);
+}
+
+.editorial-page .hero {
+  border-bottom: 1px dashed var(--c-line);
+  padding-bottom: 60px;
+}
 /* --- Carte témoignage (section sombre) ---------------------------------- */
 
 .testimony-card {
