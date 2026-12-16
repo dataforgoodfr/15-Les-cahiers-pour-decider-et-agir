@@ -1,4 +1,5 @@
 {% load static wagtailcore_tags wagtailuserbar %}
+{% load menus_tags %}
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -41,9 +42,10 @@
     </a>
     <nav class="site-nav" aria-label="Navigation principale">
       {% block nav %}
-      <a href="#">Explorer</a>
-      <a href="#">Participer</a>
-      <a href="#">Interpeller</a>
+        {% get_menu "main" as navigation %}
+        {% for item in navigation.menu_items.all %}
+            <a href="{{ item.link }}" {% if item.open_in_new_tab %} target="_blank"{% endif %}>{{ item.title }}</a>
+        {% endfor %}
       {% endblock %}
 
     </nav>
@@ -59,9 +61,10 @@
         <nav class="site-menu__panel" aria-label="Navigation principale">
             <div class="site-menu__column site-menu__column--main">
                 {% block nav_dropdown_left %}
-                    <a href="#">Explorer</a>
-                    <a href="#">Participer</a>
-                    <a href="#">Interpeller</a>
+                    {% get_menu "main" as navigation %}
+                    {% for item in navigation.menu_items.all %}
+                        <a href="{{ item.link }}" {% if item.open_in_new_tab %} target="_blank"{% endif %}>{{ item.title }}</a>
+                    {% endfor %}
                 {% endblock %}
             </div>
             <div class="site-menu__column site-menu__column--side">
@@ -72,17 +75,18 @@
                 </div>
                 {% block nav_dropdown_right_top %}
                     <div class="site-menu__group">
-                        <a href="#">Tous les thèmes</a>
-                        <a href="#">Toutes les thématiques</a>
-                        <a href="#">Passer à l'action</a>
+                        {% get_menu "submenu_top" as navigation %}
+                        {% for item in navigation.menu_items.all %}
+                            <a href="{{ item.link }}" {% if item.open_in_new_tab %} target="_blank"{% endif %}>{{ item.title }}</a>
+                        {% endfor %}
                     </div>
                 {% endblock %}
                 {% block nav_dropdown_right_bottom %}
                     <div class="site-menu__group">
-                        <a href="#">Méthodologie</a>
-                        <a href="#">Les analyses</a>
-                        <a href="#">Qui sommes nous ?</a>
-                        <a href="#">Contact</a>
+                        {% get_menu "submenu_bottom" as navigation %}
+                        {% for item in navigation.menu_items.all %}
+                            <a href="{{ item.link }}" {% if item.open_in_new_tab %} target="_blank"{% endif %}>{{ item.title }}</a>
+                        {% endfor %}
                     </div>
                 {% endblock %}
             </div>

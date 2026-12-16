@@ -91,6 +91,7 @@ INSTALLED_APPS = [
     "django.contrib.postgres",
     "territoires",
     "cahiers",
+    "menus",
     # Avant `wagtail.admin` : ses gabarits `wagtailadmin/…` surchargent ceux de
     # Wagtail (méthode documentée par Wagtail, « Customizing admin templates »).
     "cms",
