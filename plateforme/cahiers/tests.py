@@ -15,6 +15,7 @@ from django.db import IntegrityError, connection, transaction
 from django.db.models import ProtectedError
 from django.test import TestCase, override_settings
 
+from menus.models import Menu
 from territoires.models import Commune, Departement, Region
 
 from . import chargement, noms
@@ -1348,6 +1349,14 @@ class ApercuThematiquesTests(TestCase):
 
     @override_settings(ENV="LOCAL")
     def test_apercu_affiche_themes_et_sous_themes(self):
+
+        for slug,title in (
+            ("main", "Menu Principal"),
+            ("submenu_top", "Menu Secondaire 1"),
+            ("submenu_bottom", "Menu Secondaire 2"),
+        ):
+            Menu.objects.create(slug=slug, title=title)
+
         theme = Thematique.objects.create(
             nom="Démocratie", slug="democratie", ordre=1, description="Présentation."
         )
