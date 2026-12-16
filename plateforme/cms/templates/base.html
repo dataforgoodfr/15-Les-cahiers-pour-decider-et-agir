@@ -45,11 +45,49 @@
       <a href="#">Participer</a>
       <a href="#">Interpeller</a>
       {% endblock %}
+
     </nav>
-    <button class="btn btn--outline site-header__menu" type="button" aria-expanded="false">
-      <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
-      Menu
-    </button>
+    <details class="site-menu">
+        <summary class="btn btn--outline site-menu__toggle">
+            <svg class="icon site-menu__icon--open" aria-hidden="true">
+                <use href="#i-menu" />
+            </svg>
+            <span class="site-menu__label--open">Menu</span>
+            <span class="site-menu__label--close">Fermer</span>
+        </summary>
+
+        <nav class="site-menu__panel" aria-label="Navigation principale">
+            <div class="site-menu__column site-menu__column--main">
+                {% block nav_dropdown_left %}
+                    <a href="#">Explorer</a>
+                    <a href="#">Participer</a>
+                    <a href="#">Interpeller</a>
+                {% endblock %}
+            </div>
+            <div class="site-menu__column site-menu__column--side">
+                <div class="site-menu__logo">
+                    <a class="site-header__logo" href="/">
+                        <span class="site-header__logo-text">Les Cahiers<br>pour Décider<br>et Agir</span>
+                    </a>
+                </div>
+                {% block nav_dropdown_right_top %}
+                    <div class="site-menu__group">
+                        <a href="#">Tous les thèmes</a>
+                        <a href="#">Toutes les thématiques</a>
+                        <a href="#">Passer à l'action</a>
+                    </div>
+                {% endblock %}
+                {% block nav_dropdown_right_bottom %}
+                    <div class="site-menu__group">
+                        <a href="#">Méthodologie</a>
+                        <a href="#">Les analyses</a>
+                        <a href="#">Qui sommes nous ?</a>
+                        <a href="#">Contact</a>
+                    </div>
+                {% endblock %}
+            </div>
+        </nav>
+    </details>
   </header>
 
   <main>
